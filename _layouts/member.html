@@ -21,16 +21,35 @@ layout: default
 
 {{ content }}
 
+{%- comment -%}
+  Publication search. Aliases, where a member lists them, are matched as quoted
+  phrases and any one of them may match. Without aliases, search the first and
+  last name as separate terms, all of which must match: the citation data often
+  carries a middle initial ("Achyudhan R. Kutuva"), which no phrase built from
+  the member's own name would ever match.
+{%- endcomment -%}
+
 {% assign aliases = page.aliases
-  | default: page.name
-  | default: page.title
+  | default: ""
   | join: ","
   | split: ","
   | array_filter
 %}
 
+{% if aliases.size > 0 %}
+  {% assign query = "" %}
+  {% for alias in aliases %}
+    {% assign query = query | append: '"' | append: alias | append: '" ' %}
+  {% endfor %}
+{% else %}
+  {% assign nameparts = page.name | default: page.title | split: " " %}
+  {% assign firstname = nameparts | first %}
+  {% assign lastname = nameparts | last %}
+  {% assign query = firstname | append: " " | append: lastname %}
+{% endif %}
+
 {% capture search -%}
-  research/?search={% for alias in aliases %}"{{ alias }}" {% endfor %}#all-publications
+  research/?search={{ query }}#all-publications
 {%- endcapture %}
 
 <p>

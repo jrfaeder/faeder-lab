@@ -11,6 +11,7 @@ aliases:
   - J Faeder
   - J. Faeder
   - JR Faeder
+  - Jim R. Faeder
 links:
   email: faeder@pitt.edu
   orcid: 0000-0001-8127-609X
