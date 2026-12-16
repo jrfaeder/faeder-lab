@@ -1,17 +1,25 @@
-# citation metadata for the template itself
+# citation metadata for the Faeder Lab website
 
-title: "Lab Website Template"
-version: 1.4.1
-date-released: 2026-11-07
-url: "https://github.com/greenelab/lab-website-template"
-authors:
-  - family-names: "Rubinetti"
-    given-names: "Vincent"
-    orcid: "https://orcid.org/0000-0002-4655-3773"
-  - family-names: "Greene"
-    given-names: "Casey"
-    orcid: "https://orcid.org/0000-0001-8713-9213"
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.17228741
 cff-version: 1.2.0
+message: "If you use or adapt this website's code, please cite it as below."
+title: "Faeder Lab website"
+url: "https://jrfaeder.github.io/faeder-lab"
+repository-code: "https://github.com/jrfaeder/faeder-lab"
+license: BSD-3-Clause
+authors:
+  - family-names: "Faeder"
+    given-names: "James R."
+    orcid: "https://orcid.org/0000-0001-8127-609X"
+references:
+  - type: software
+    title: "Lab Website Template"
+    version: 1.4.1
+    url: "https://github.com/greenelab/lab-website-template"
+    doi: 10.5281/zenodo.17228741
+    authors:
+      - family-names: "Rubinetti"
+        given-names: "Vincent"
+        orcid: "https://orcid.org/0000-0002-4655-3773"
+      - family-names: "Greene"
+        given-names: "Casey"
+        orcid: "https://orcid.org/0000-0001-8713-9213"

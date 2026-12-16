@@ -2,8 +2,9 @@ Visit **[jrfaeder.github.io/faeder-lab](https://jrfaeder.github.io/faeder-lab)**
 
 # Faeder Lab website
 
-Built with Greene Lab's [Lab Website Template](https://github.com/greenelab/lab-website-template) (v1.4.1; [docs](https://greene-lab.gitbook.io/lab-website-template-docs)).
+The design is modeled on the [Koes Research Group website](https://bits.csb.pitt.edu/) of David Koes at the University of Pittsburgh.
 Jekyll site, deployed to GitHub Pages by GitHub Actions.
+The underlying code, including the `_cite` publication pipeline, started from Greene Lab's [Lab Website Template](https://github.com/greenelab/lab-website-template) and keeps its BSD 3-Clause license (`LICENSE.md`).
 
 ## Common edits
 
