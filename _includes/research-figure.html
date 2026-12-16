@@ -1,0 +1,23 @@
+{% assign study = site.data.research_figures[include.key] %}
+{% assign base = "/images/research/" | append: include.key %}
+<figure class="study">
+  <a class="study-image" href="{{ base | append: '.png' | relative_url }}"
+     data-title="{{ study.title | xml_escape }}" aria-label="Enlarge figure: {{ study.title | xml_escape }}">
+    <img src="{{ base | append: '-preview.webp' | relative_url }}"
+         width="{{ study.width }}" height="{{ study.height }}"
+         alt="{{ study.alt | xml_escape }}" loading="{{ include.loading | default: 'lazy' }}">
+    <span class="study-zoom" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>
+      </svg>
+    </span>
+  </a>
+  <figcaption>
+    {{ study.caption | xml_escape }}
+    <span class="study-credit">
+      <a href="{{ study.paper | xml_escape }}">{{ study.credit | xml_escape }}</a>
+      {% if study.preprint %} · Preprint{% endif %}
+      {% if study.license %} · <a href="{{ study.license_url }}">{{ study.license }}</a>{% endif %}
+    </span>
+  </figcaption>
+</figure>

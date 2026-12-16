@@ -1,0 +1,31 @@
+# Each key is the basename of the full PNG and its -preview.webp in images/research.
+ras-activation:
+  title: Ras activation by SOS
+  alt: A membrane corral and BioNetGen rules for Ras activation, followed by simulation output showing RasGTP counts and the number of bound SOS molecules over time.
+  caption: In a simulated membrane corral, bursts of Ras activation coincide with SOS binding to the membrane.
+  credit: Yonosh & Faeder (2026), Fig. 1
+  paper: https://doi.org/10.1038/s41540-026-00840-x
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  width: 3840
+  height: 2160
+
+cytokine-signaling:
+  title: Cytokine responses in macrophages
+  alt: Fluorescence micrographs, time courses of four signaling proteins, and a heat map of gene expression in macrophages exposed to seven cytokine conditions.
+  caption: IL-6 and IL-10 both activate STAT3, but the response lasts longer with IL-10.
+  credit: Martinez-Turak et al. (2026), Fig. 1
+  paper: https://www.biorxiv.org/content/10.64898/2026.12.13.773671v1
+  preprint: true
+  width: 2145
+  height: 1095
+
+gene-switch:
+  title: Switching between gene expression states
+  alt: Probability maps for two protein counts, a transition matrix, and a network of four states defined by high or low expression of each protein.
+  caption: Weighted ensemble simulations reveal how a two-gene switch moves among four expression states.
+  credit: Saglam & Faeder (2022), Fig. 3
+  paper: https://doi.org/10.1101/2022.10.28.514312
+  preprint: true
+  width: 1460
+  height: 1295

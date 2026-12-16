@@ -14,7 +14,9 @@ Jekyll site, deployed to GitHub Pages by GitHub Actions.
 | News | Add `_posts/YYYY-MM-DD-short-title.md` |
 | Software list | `_data/projects.yaml` (`group: featured` puts a tool in the top row) |
 | Highlighted papers, or descriptions/tags on papers | `_data/sources.yaml` (use the DOI exactly as ORCID stores it, including case) |
-| Research text | `research/index.md` |
+| Research text and figure placement | `research/index.md` |
+| Research figures | `_data/research_figures.yaml` contains captions, source links, credits, alt text, and PNG dimensions. For each key keep `images/research/<key>.png` and a 960 px wide `<key>-preview.webp` with the same aspect ratio. |
+| Tab icon | `images/faeder-lab.svg` uses a tighter viewport for tabs. The PNG fallback and touch icon are in `images/faeder-lab.png`. The social preview still uses `images/share.jpg`. |
 | Colors | `_styles/-theme.scss` |
 | Home page | `index.md` and `_styles/home.scss`. The PI, three latest posts, highlighted papers and featured tools come from the existing member, news and data files. |
 | Publication years and duplicate Scopus records | See the ORCID notes below. |
