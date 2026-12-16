@@ -39,13 +39,13 @@
 
 
 
-
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Research | Faeder Lab</title>
 
-<link rel="icon" href="/faeder-lab/images/icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/faeder-lab/images/faeder-lab.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/faeder-lab/images/faeder-lab.svg">
+<link rel="apple-touch-icon" href="/faeder-lab/images/faeder-lab.png">
 
 <meta name="title" content="Research">
 <meta name="description" content="Computational Systems Biology · University of Pittsburgh. The Faeder Lab develops mathematical models and computational tools, including BioNetGen, to understand how cells process information.">
@@ -78,7 +78,7 @@
     "headline": "Research",
     "publisher": {
       "@type": "Organization",
-      "logo": { "@type": "ImageObject", "url": "/faeder-lab/images/icon.png" }
+      "logo": { "@type": "ImageObject", "url": "https://jrfaeder.github.io/faeder-lab/images/faeder-lab.png" }
     },
     "url": "https://jrfaeder.github.io/faeder-lab"
   }
@@ -255,6 +255,10 @@
   
 
   
+    <link href="/faeder-lab/_styles/research.css" rel="stylesheet">
+  
+
+  
     <link href="/faeder-lab/_styles/rule.css" rel="stylesheet">
   
 
@@ -367,6 +371,8 @@
 
   <script src="/faeder-lab/_scripts/fetch-tags.js"></script>
 
+  <script src="/faeder-lab/_scripts/research-figures.js"></script>
+
   <script src="/faeder-lab/_scripts/search.js"></script>
 
   <script src="/faeder-lab/_scripts/site-search.js"></script>
@@ -454,35 +460,126 @@ We develop the theory, algorithms, and software for building, simulating, and ca
 
 <h2 id="research-areas">Research areas</h2>
 
-<div class="research-areas">
+<div class="research-row">
+<div class="research-text">
 
-  <h3 id="rule-based-modeling-and-simulation-methods">Rule-based modeling and simulation methods</h3>
-  <p>We develop <a href="https://bionetgen.org">BioNetGen</a> (see our open textbook, <a href="https://ruleworld.github.io/bionetgen-book/"><em>Rule-Based Modeling of Biological Systems</em></a>) and related tools for specifying, simulating, and analyzing rule-based models, including network-free simulation (NFsim), hybrid particle/population methods, and spatial simulation through MCell4.
+    <h3 id="rule-based-modeling-and-simulation-methods">Rule-based modeling and simulation methods</h3>
+    <p>We develop <a href="https://bionetgen.org">BioNetGen</a> (see our open textbook, <a href="https://ruleworld.github.io/bionetgen-book/"><em>Rule-Based Modeling of Biological Systems</em></a>) and related tools for specifying, simulating, and analyzing rule-based models, including network-free simulation (NFsim), hybrid particle/population methods, and spatial simulation through MCell4.
 Current work focuses on fast, exact stochastic simulation of very large models, such as whole-cell and multicellular systems.</p>
 
-  <h3 id="parameter-estimation-and-uncertainty-quantification">Parameter estimation and uncertainty quantification</h3>
-  <p>Detailed models have many unknown parameters.
-We develop and benchmark Bayesian and optimization methods, from parallel tempering to sequential Monte Carlo and particle filtering, to fit models to experimental data and to quantify what the data can and cannot tell us.</p>
+    <h3 id="receptor-trafficking-and-signal-transduction">Receptor trafficking and signal transduction</h3>
+    <p>We model how receptor trafficking, co-receptors, and processive enzyme activity shape signaling, including Ras activation by SOS and growth factor receptor trafficking in endothelial cells.</p>
 
-  <h3 id="immune-signaling-and-cytokine-networks">Immune signaling and cytokine networks</h3>
-  <p>With immunology collaborators, we model T cell receptor signaling and T cell fate decisions, and JAK-STAT signaling downstream of cytokines such as IL-6, IL-10, IL-27, and type I interferons.
-We link these mechanistic models to omics data and machine learning to predict how gene expression responds to signaling perturbations.</p>
+  </div>
 
-  <h3 id="viral-replication-dynamics">Viral replication dynamics</h3>
-  <p>We have built a detailed kinetic model of the replication cycle of Eastern equine encephalitis virus, an alphavirus, in host cells.
-Ongoing work extends it to stochastic dynamics, data-driven calibration, and the antiviral interferon response.</p>
 
-  <h3 id="receptor-trafficking-and-signal-transduction">Receptor trafficking and signal transduction</h3>
-  <p>We model how receptor trafficking, co-receptors, and processive enzyme activity shape signaling, including Ras activation by SOS and growth factor receptor trafficking in endothelial cells.</p>
-
-  <h3 id="stochastic-dynamics-and-rare-events">Stochastic dynamics and rare events</h3>
-  <p>Many important cellular events are rare on simulation timescales.
-We adapt rare-event sampling methods, such as weighted ensemble, to biochemical models, and study how noise shapes collective behavior in cell populations.</p>
-
-  <h3 id="gene-expression">Gene expression</h3>
-  <p>In collaboration with the Subramaniam lab at Fred Hutch, we are developing detailed rule-based models of transcription and translation.</p>
+<figure class="study">
+  <a class="study-image" href="/faeder-lab/images/research/ras-activation.png" data-title="Ras activation by SOS" aria-label="Enlarge figure: Ras activation by SOS">
+    <img src="/faeder-lab/images/research/ras-activation-preview.webp" width="3840" height="2160" alt="A membrane corral and BioNetGen rules for Ras activation, followed by simulation output showing RasGTP counts and the number of bound SOS molecules over time." loading="eager">
+    <span class="study-zoom" aria-hidden="true">
+      <svg viewbox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6M7 10h6m-3-3v6"></path>
+      </svg>
+    </span>
+  </a>
+  <figcaption>
+    In a simulated membrane corral, bursts of Ras activation coincide with SOS binding to the membrane.
+    <span class="study-credit">
+      <a href="https://doi.org/10.1038/s41540-026-00840-x">Yonosh &amp; Faeder (2026), Fig. 1</a>
+      
+       · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>
+    </span>
+  </figcaption>
+</figure>
 
 </div>
+
+<div class="research-row">
+<div class="research-text">
+
+    <h3 id="immune-signaling-and-cytokine-networks">Immune signaling and cytokine networks</h3>
+    <p>With immunology collaborators, we model T cell receptor signaling and T cell fate decisions, and JAK-STAT signaling downstream of cytokines such as IL-6, IL-10, IL-27, and type I interferons.
+We link these mechanistic models to omics data and machine learning to predict how gene expression responds to signaling perturbations.</p>
+
+    <h3 id="gene-expression">Gene expression</h3>
+    <p>In collaboration with the Subramaniam lab at Fred Hutch, we are developing detailed rule-based models of transcription and translation.</p>
+
+  </div>
+
+
+<figure class="study">
+  <a class="study-image" href="/faeder-lab/images/research/cytokine-signaling.png" data-title="Cytokine responses in macrophages" aria-label="Enlarge figure: Cytokine responses in macrophages">
+    <img src="/faeder-lab/images/research/cytokine-signaling-preview.webp" width="2145" height="1095" alt="Fluorescence micrographs, time courses of four signaling proteins, and a heat map of gene expression in macrophages exposed to seven cytokine conditions." loading="lazy">
+    <span class="study-zoom" aria-hidden="true">
+      <svg viewbox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6M7 10h6m-3-3v6"></path>
+      </svg>
+    </span>
+  </a>
+  <figcaption>
+    IL-6 and IL-10 both activate STAT3, but the response lasts longer with IL-10.
+    <span class="study-credit">
+      <a href="https://www.biorxiv.org/content/10.64898/2026.12.13.773671v1">Martinez-Turak et al. (2026), Fig. 1</a>
+       · Preprint
+      
+    </span>
+  </figcaption>
+</figure>
+
+</div>
+
+<div class="research-row">
+<div class="research-text">
+
+    <h3 id="stochastic-dynamics-and-rare-events">Stochastic dynamics and rare events</h3>
+    <p>Many important cellular events are rare on simulation timescales.
+We adapt rare-event sampling methods, such as weighted ensemble, to biochemical models, and study how noise shapes collective behavior in cell populations.</p>
+
+    <h3 id="parameter-estimation-and-uncertainty-quantification">Parameter estimation and uncertainty quantification</h3>
+    <p>Detailed models have many unknown parameters.
+We develop and benchmark Bayesian and optimization methods, from parallel tempering to sequential Monte Carlo and particle filtering, to fit models to experimental data and to quantify what the data can and cannot tell us.</p>
+
+    <h3 id="viral-replication-dynamics">Viral replication dynamics</h3>
+    <p>We have built a detailed kinetic model of the replication cycle of Eastern equine encephalitis virus, an alphavirus, in host cells.
+Ongoing work extends it to stochastic dynamics, data-driven calibration, and the antiviral interferon response.</p>
+
+  </div>
+
+
+<figure class="study">
+  <a class="study-image" href="/faeder-lab/images/research/gene-switch.png" data-title="Switching between gene expression states" aria-label="Enlarge figure: Switching between gene expression states">
+    <img src="/faeder-lab/images/research/gene-switch-preview.webp" width="1460" height="1295" alt="Probability maps for two protein counts, a transition matrix, and a network of four states defined by high or low expression of each protein." loading="lazy">
+    <span class="study-zoom" aria-hidden="true">
+      <svg viewbox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6M7 10h6m-3-3v6"></path>
+      </svg>
+    </span>
+  </a>
+  <figcaption>
+    Weighted ensemble simulations reveal how a two-gene switch moves among four expression states.
+    <span class="study-credit">
+      <a href="https://doi.org/10.1101/2022.10.28.514312">Saglam &amp; Faeder (2022), Fig. 3</a>
+       · Preprint
+      
+    </span>
+  </figcaption>
+</figure>
+
+</div>
+
+<dialog class="study-dialog" aria-labelledby="study-title" aria-describedby="study-caption">
+  <div class="study-content">
+    <div class="study-toolbar">
+      <strong id="study-title"></strong>
+      <a class="study-original">Full-size PNG</a>
+      <form method="dialog">
+        <button type="submit" autofocus="">Close <span aria-hidden="true">×</span></button>
+      </form>
+    </div>
+    <div class="study-canvas"></div>
+    <div id="study-caption"></div>
+  </div>
+</dialog>
   </section>
 
   
@@ -6665,6 +6762,7 @@ We adapt rare-event sampling methods, such as weighted ensemble, to biochemical 
   <a href="https://orcid.org/0000-0001-8127-609X">ORCID</a>
   <a href="https://github.com/RuleWorld">GitHub</a>
   <label><input type="checkbox" class="dark-toggle" oninput="onDarkToggleChange(event)"> Dark mode</label>
+  <p class="credit">Design modeled on the <a href="https://bits.csb.pitt.edu/">Koes Research Group</a> website.</p>
 </footer>
 
   </body>

@@ -107,5 +107,36 @@
     margin: 10px 0 !important;
   }
 }
+.portrait-wrapper:has(> .portrait-joint) {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  column-gap: 12px;
+  padding-block: 6px;
+}
+
+.portrait-wrapper:has(> .portrait-joint) > .portrait {
+  grid-column: 1/-1;
+  grid-row: 1/span 2;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding-block: 0;
+}
+
+.portrait-wrapper:has(> .portrait-joint) .portrait-image {
+  grid-row: 1/span 2;
+}
+
+.portrait-wrapper:has(> .portrait-joint) .portrait-name {
+  align-self: end;
+}
+
+.portrait-joint {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  color: var(--dark-gray);
+  font-size: 0.94rem;
+}
 
 /*# sourceMappingURL=portrait.css.map */

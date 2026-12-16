@@ -39,13 +39,13 @@
 
 
 
-
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Robin P. Danko | Faeder Lab</title>
 
-<link rel="icon" href="/faeder-lab/images/icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/faeder-lab/images/faeder-lab.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/faeder-lab/images/faeder-lab.svg">
+<link rel="apple-touch-icon" href="/faeder-lab/images/faeder-lab.png">
 
 <meta name="title" content="Robin P. Danko">
 <meta name="description" content="Computational Systems Biology · University of Pittsburgh. Postdoctoral Fellow">
@@ -78,7 +78,7 @@
     "headline": "Robin P. Danko",
     "publisher": {
       "@type": "Organization",
-      "logo": { "@type": "ImageObject", "url": "/faeder-lab/images/icon.png" }
+      "logo": { "@type": "ImageObject", "url": "https://jrfaeder.github.io/faeder-lab/images/faeder-lab.png" }
     },
     "url": "https://jrfaeder.github.io/faeder-lab"
   }
@@ -255,6 +255,10 @@
   
 
   
+    <link href="/faeder-lab/_styles/research.css" rel="stylesheet">
+  
+
+  
     <link href="/faeder-lab/_styles/rule.css" rel="stylesheet">
   
 
@@ -308,6 +312,8 @@
   <script src="/faeder-lab/_scripts/dark-mode.js"></script>
 
   <script src="/faeder-lab/_scripts/fetch-tags.js"></script>
+
+  <script src="/faeder-lab/_scripts/research-figures.js"></script>
 
   <script src="/faeder-lab/_scripts/search.js"></script>
 
@@ -377,8 +383,7 @@
 <div class="portrait-wrapper">
   <a class="portrait" data-style="" aria-label="Robin P. Danko">
     
-      
-      <span class="portrait-image initials" aria-hidden="true">RD</span>
+      <img src="/faeder-lab/images/team/robin-danko.jpg" class="portrait-image" alt="" loading="lazy" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
     
 
     
@@ -431,7 +436,7 @@
 
 <p>
   <a href="/faeder-lab/research/?search=Robin%20Danko#all-publications">
-    Publications by Robin P. Danko →
+    Faeder Lab publications by Robin P. Danko →
   </a>
 </p>
   </section>
@@ -444,6 +449,7 @@
   <a href="https://orcid.org/0000-0001-8127-609X">ORCID</a>
   <a href="https://github.com/RuleWorld">GitHub</a>
   <label><input type="checkbox" class="dark-toggle" oninput="onDarkToggleChange(event)"> Dark mode</label>
+  <p class="credit">Design modeled on the <a href="https://bits.csb.pitt.edu/">Koes Research Group</a> website.</p>
 </footer>
 
   </body>

@@ -1,21 +1,3 @@
-.research-areas {
-  columns: 2 400px;
-  column-gap: 38px;
-}
-
-.research-areas h3 {
-  break-after: avoid;
-}
-
-.research-areas h3:first-child {
-  margin-top: 0;
-}
-
-.research-areas p {
-  break-inside: avoid;
-  font-size: 0.97rem;
-}
-
 .publication-tools {
   display: flex;
   align-items: center;

@@ -21,4 +21,10 @@ footer label {
   cursor: pointer;
 }
 
+footer .credit {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
 /*# sourceMappingURL=footer.css.map */
