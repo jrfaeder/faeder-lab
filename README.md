@@ -10,7 +10,7 @@ The underlying code, including the `_cite` publication pipeline, started from Gr
 
 | To change… | Edit |
 |---|---|
-| A lab member (add, update, photo) | `_members/<first-last>.md`; photos go in `images/team/` (square, ~700 px) |
+| A lab member (add, update, photo) | `_members/<first-last>.md`; photos go in `images/team/` (square, ~700 px). A `coadvisor:` with `name` and `url` adds a linked "(joint with …)" line under the member's name on the Team page. |
 | Someone leaves the lab | Delete their `_members/` file and add them to `_data/alumni.yaml` |
 | News | Add `_posts/YYYY-MM-DD-short-title.md` |
 | Software list | `_data/projects.yaml` (`group: featured` puts a tool in the top row) |

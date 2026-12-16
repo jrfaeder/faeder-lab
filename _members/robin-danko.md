@@ -1,5 +1,6 @@
 ---
 name: Robin P. Danko
+image: images/team/robin-danko.jpg
 role: postdoc
 description: Postdoctoral Fellow
 links:

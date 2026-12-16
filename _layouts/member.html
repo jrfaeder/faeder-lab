@@ -54,6 +54,6 @@ layout: default
 
 <p>
   <a href="{{ search | relative_url | uri_escape }}">
-    Publications by {{ page.name | default: page.title }} →
+    {% unless page.role == "principal-investigator" %}Faeder Lab publications{% else %}Publications{% endunless %} by {{ page.name | default: page.title }} →
   </a>
 </p>

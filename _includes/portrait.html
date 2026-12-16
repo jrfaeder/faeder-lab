@@ -44,4 +44,15 @@
       </span>
     {% endif %}
   </a>
+
+  {%- comment -%}
+    Outside the card's link, since a link cannot sit inside another link.
+    Not shown on the member's own page, whose bio names the co-advisor,
+    or in the tiny author portraits on posts.
+  {%- endcomment -%}
+  {% if member.coadvisor and page.slug != member.slug and include.style != "tiny" %}
+    <span class="portrait-joint">
+      (joint with <a href="{{ member.coadvisor.url }}">{{ member.coadvisor.name }}</a>)
+    </span>
+  {% endif %}
 </div>
