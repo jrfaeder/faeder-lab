@@ -2,11 +2,21 @@
 
 import json
 import unittest
+from contextlib import chdir
 from io import BytesIO
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
-from uuid import uuid4
 
-from plugins import orcid
+# util.py opens and expires the on-disk cache at import time. Keep tests
+# independent of the real cache, even when run in a checkout of the site.
+_test_dir = TemporaryDirectory()
+with chdir(_test_dir.name):
+    from plugins import orcid
+
+
+def tearDownModule():
+    orcid.cache.close()
+    _test_dir.cleanup()
 
 
 class OrcidDates(unittest.TestCase):
@@ -28,6 +38,7 @@ class OrcidDates(unittest.TestCase):
     @patch("plugins.orcid.urlopen")
     def test_import_timestamps_are_never_publication_dates(self, request):
         stamp = {"value": 1653523200000}
+
         def record(year=None, eid=None):
             summary = {"last-modified-date": stamp, "created-date": stamp,
                        "title": {"title": {"value": "Paper"}}}
@@ -43,7 +54,7 @@ class OrcidDates(unittest.TestCase):
         response = {"group": [record("2012"), record(), record("1997", "abc")]}
         request.return_value = BytesIO(json.dumps(response).encode())
         dated, undated, alias = orcid.main({
-            "orcid": str(uuid4()), "scopus": {"abc": {"id": "doi:example"}},
+            "orcid": "example", "scopus": {"abc": {"id": "doi:example"}},
         })
         self.assertEqual(dated["date"], "2012-01-01")
         self.assertNotIn("date", undated)
