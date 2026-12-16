@@ -4,11 +4,29 @@ from util import *
 from manubot.cite.handlers import prefix_to_handler as manubot_citable
 
 
+def publication_date(summaries):
+    """Read a date from a single ORCID summary, never its import/edit timestamp."""
+    for summary in summaries:
+        published = summary.get("publication-date") or {}
+        year = get_safe(published, "year.value")
+        if not year:
+            continue
+        month = get_safe(published, "month.value")
+        day = get_safe(published, "day.value") if month else None
+        result = format_date(f"{year}-{month or 1}-{day or 1}")
+        if result:
+            return result
+    return None
+
+
 def main(entry):
     """
     receives single list entry from orcid data file
     returns list of sources to cite
     """
+
+    entry = entry.copy()
+    scopus = entry.pop("scopus", {})
 
     # orcid api
     endpoint = "https://pub.orcid.org/v3.0/$ORCID/works"
@@ -72,6 +90,15 @@ def main(entry):
         for summary in get_safe(work, "work-summary", []):
             ids = ids + get_safe(summary, "external-ids.external-id", [])
 
+        # Scopus EIDs can link a second, differently typeset title to its DOI.
+        correction = next(
+            (scopus[i["external-id-value"]] for i in ids
+             if i.get("external-id-type") == "eid"
+             and i.get("external-id-relationship") == "self"
+             and i.get("external-id-value") in scopus),
+            {},
+        )
+
         # filter ids by criteria
         ids = list(filter(filter_id, ids))
         # sort ids by criteria
@@ -84,20 +111,17 @@ def main(entry):
         id_type = get_safe(_id, "external-id-type", "")
         id_value = get_safe(_id, "external-id-value", "")
 
-        # if no available ids, skip source completely
-        # if not id_type or not id_value:
-        #     continue
-
-        # create source
-        source = {}
-
         # if id citable by manubot
         if id_type and id_value and id_type in manubot_citable:
             # id to cite with manubot
             source = {"id": f"{id_type}:{id_value}"}
 
-        # if not citable by manubot, keep citation details from orcid
+        elif correction.get("id"):
+            source = {"id": correction["id"]}
+
+        # If not citable by Manubot, keep citation details from ORCID.
         else:
+            source = {}
             # get summaries
             summaries = get_safe(work, "work-summary", [])
 
@@ -113,14 +137,7 @@ def main(entry):
             # get publisher
             publisher = first(lambda s: get_safe(s, "journal-title.value", ""))
 
-            # get date
-            date = (
-                get_safe(work, "last-modified-date.value")
-                or first(lambda s: get_safe(s, "last-modified-date.value"))
-                or get_safe(work, "created-date.value")
-                or first(lambda s: get_safe(s, "created-date.value"))
-                or 0
-            )
+            date = publication_date(summaries)
 
             # get link
             link = first(lambda s: get_safe(s, "url.value", ""))
@@ -131,9 +148,10 @@ def main(entry):
             if publisher:
                 source["publisher"] = publisher
             if date:
-                source["date"] = format_date(date)
+                source["date"] = date
             if link:
                 source["link"] = link
+            source.update(correction)
 
         # copy fields from entry to source
         source.update(entry)
