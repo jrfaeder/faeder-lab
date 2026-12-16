@@ -36,10 +36,9 @@
 # --- preprints not yet in the ORCID record ---
 
 # Zenodo, 20 Mar 2026. The DOI resolves, so Manubot fills the metadata; only the
-# type, description and tags are set here. Note that _cite/cite.py's duplicate
-# rule treats only bioRxiv-style ids and "rxiv" publishers as preprints, so this
-# entry will NOT drop itself once the PLOS Computational Biology version reaches
-# ORCID — add `remove: true` then, or widen that rule.
+# type, description and tags are set here. _cite/cite.py counts Zenodo as a
+# preprint server, so this entry retires itself once the PLOS Computational
+# Biology version reaches ORCID under the same title.
 - id: doi:10.5281/zenodo.19133864
   type: preprint
   description: A review of how quantitative models describe intracellular replication of positive-sense RNA viruses, and what the field still cannot predict. In review at PLOS Computational Biology.

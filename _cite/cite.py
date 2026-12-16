@@ -174,7 +174,7 @@ for index, source in enumerate(sources):
 # --- Faeder Lab customization: clean up duplicates in the ORCID record ---
 # 1. drop Web of Science placeholder entries (no metadata, title "Web of Science")
 # 2. drop entries with no id whose title matches an entry that has an id
-# 3. drop preprints (bioRxiv etc.) whose title matches a published version
+# 3. drop preprints (bioRxiv, Zenodo etc.) whose title matches a published version
 import re as _re
 
 
@@ -183,9 +183,23 @@ def _norm(title):
 
 
 def _is_preprint(c):
+    """
+    A preprint-server record, which rule 3 retires once a journal version turns
+    up under the same title. "rxiv" covers bioRxiv, medRxiv, arXiv and chemRxiv;
+    10.64898 is bioRxiv's newer DOI prefix; Zenodo is included because the lab
+    posts manuscripts there as well. A Zenodo deposit meant to stand beside its
+    paper rather than be replaced by it, such as software or a dataset, needs a
+    `group` in sources.yaml, which exempts an entry from these rules.
+    """
     _id = str(get_safe(c, "id", "")).lower()
     pub = str(get_safe(c, "publisher", "")).lower()
-    return "10.1101/" in _id or "10.64898/" in _id or "rxiv" in pub
+    return (
+        "10.1101/" in _id
+        or "10.64898/" in _id
+        or "10.5281/zenodo." in _id
+        or "rxiv" in pub
+        or "zenodo" in pub
+    )
 
 
 citations = [c for c in citations if not str(get_safe(c, "id", "")).startswith("wosuid:")]
