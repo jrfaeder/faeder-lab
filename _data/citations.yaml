@@ -2291,6 +2291,25 @@
   orcid: 0000-0001-8127-609X
   plugin: sources.py
   file: sources.yaml
+- id: doi:10.5281/zenodo.19133864
+  title: 'From mechanism to model: understanding intracellular positive-sense RNA
+    virus replication through quantitative frameworks'
+  authors:
+  - Caroline I. Larkin
+  - Alexander A. DiBiasi
+  - William B. Klimstra
+  - James R. Faeder
+  publisher: Zenodo
+  date: '2026-03-20'
+  link: https://doi.org/hcxhsq
+  type: preprint
+  description: A review of how quantitative models describe intracellular replication
+    of positive-sense RNA viruses, and what the field still cannot predict. In review
+    at PLOS Computational Biology.
+  tags:
+  - viral replication
+  plugin: sources.py
+  file: sources.yaml
 - title: A signaling-informed sequence-to-function model predicts STAT-specific regulatory
     logic
   authors:
