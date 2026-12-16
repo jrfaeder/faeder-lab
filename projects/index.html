@@ -86,18 +86,10 @@
 
 <link rel="alternate" type="application/rss+xml" href="https://jrfaeder.github.io/faeder-lab/feed.xml">
 
-  <!-- Google Fonts -->
-<!-- automatically get url from fonts used in theme file -->
-
-<link rel="preconnect" href="https://fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?display=swap&&family=Barlow:ital,wght@0,200;0,400;0,500;0,600;1,200;1,400;1,500;1,600&amp;family=Roboto+Mono:ital,wght@0,200;0,400;0,500;0,600;1,200;1,400;1,500;1,600&amp;family=Source+Serif%204:ital,wght@0,200;0,400;0,500;0,600;1,200;1,400;1,500;1,600" rel="stylesheet">
-
-<!-- Font Awesome icons (load asynchronously due to size) -->
-
-<link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet" media="none" onload="this.removeAttribute('media'); this.onload = null;">
-<noscript>
-  <link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet">
-</noscript>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&amp;family=Roboto+Mono&amp;family=Source+Serif+4:wght@700&amp;display=swap">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.7.0/css/all.css"></noscript>
 
   <!-- third party styles -->
 <!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
@@ -208,6 +200,10 @@
 
   
     <link href="/faeder-lab/_styles/highlight.css" rel="stylesheet">
+  
+
+  
+    <link href="/faeder-lab/_styles/home.css" rel="stylesheet">
   
 
   
@@ -350,6 +346,8 @@
 
   
 
+  
+
 
 <!-- include all css in styles folder -->
 
@@ -381,79 +379,31 @@
 </head>
 
   <body>
-    
-
-
-
-
-
-
-
-<header class="background" style="--image: url('/faeder-lab/images/background.jpg')" data-dark="true">
-  <a href="/faeder-lab/" class="home">
-    
-      <span class="logo">
-        
-          <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 100 100">
-  <g stroke="#7fd3e6" stroke-width="5" stroke-linecap="round">
-    <line x1="28" y1="68" x2="50" y2="30"></line>
-    <line x1="50" y1="30" x2="74" y2="64"></line>
-    <line x1="28" y1="68" x2="74" y2="64"></line>
-  </g>
-  <circle cx="50" cy="30" r="14" fill="#7fd3e6"></circle>
-  <circle cx="28" cy="68" r="12" fill="#f2b84b"></circle>
-  <circle cx="74" cy="64" r="12" fill="#a7e3c4"></circle>
-  <circle cx="62" cy="20" r="5" fill="#ffffff"></circle>
-</svg>
-
-        
-      </span>
+    <header class="masthead">
+  <a class="lab-name" href="/faeder-lab/">Faeder Lab</a>
+  <div class="affiliations">
+    <a href="https://www.csb.pitt.edu/">Computational and Systems Biology</a>
+    <a href="https://www.medschool.pitt.edu/">School of Medicine</a>
+    <a href="https://www.pitt.edu/">University of Pittsburgh</a>
+  </div>
+  <nav aria-label="Main">
     
     
-      <span class="title-text" data-tooltip="Home">
-        
-          <span class="title">Faeder Lab</span>
-        
-        
-          <span class="subtitle">Computational Systems Biology · University of Pittsburgh</span>
-        
-      </span>
-    
-  </a>
-
-  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
-
-  <nav>
-    
-    
+      <a href="/faeder-lab/research/">Research</a>
       
-        <a href="/faeder-lab/research/" data-tooltip="Research areas and publications">
-          Research
-        </a>
+        <a href="/faeder-lab/research/#all-publications">Publications</a>
       
     
-      
-        <a href="/faeder-lab/projects/" data-tooltip="Software, teaching materials, and resources">
-          Software
-        </a>
+      <a href="/faeder-lab/projects/" aria-current="page">Software</a>
       
     
-      
-        <a href="/faeder-lab/team/" data-tooltip="Lab members and alumni">
-          Team
-        </a>
+      <a href="/faeder-lab/team/">Team</a>
       
     
-      
-        <a href="/faeder-lab/blog/" data-tooltip="Lab news and announcements">
-          News
-        </a>
+      <a href="/faeder-lab/blog/">News</a>
       
     
-      
-        <a href="/faeder-lab/contact/" data-tooltip="Email and address">
-          Contact
-        </a>
+      <a href="/faeder-lab/contact/">Contact</a>
       
     
   </nav>
@@ -477,12 +427,21 @@
   
 
   <section class="background" data-size="page">
-    <h1 id="software">
-<i class="icon fa-solid fa-code"></i>Software</h1>
+    <h1 id="software">Software</h1>
 
-<p>All of our software is free to use and download, and most of it is open source; ezgillespz is free for academic researchers.
+<p>Our software is free to download and most of it is open source. The ezgillespz license permits free academic use.
 Most of our repositories live in the <a href="https://github.com/RuleWorld">RuleWorld</a> organization on GitHub.
 Questions and bug reports are welcome on the individual repositories.</p>
+
+<div class="search-box">
+  <input type="text" class="search-input" oninput="onSearchInput(this)" aria-label="Search software and teaching materials" placeholder="Search software and teaching materials">
+  <button disabled data-tooltip="Clear search" aria-label="clear search" onclick="onSearchClear()">
+    <svg viewbox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <g class="magnifier"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></g>
+      <path class="clear" d="M5 5l14 14M5 19 19 5"></path>
+    </svg>
+  </button>
+</div>
 
 <div class="tags">
     
@@ -496,7 +455,7 @@ Questions and bug reports are welcome on the individual repositories.</p>
     
   </div>
 
-<div class="search-info"></div>
+<div class="search-info" role="status" aria-live="polite"></div>
   </section>
 
   
@@ -512,10 +471,27 @@ Questions and bug reports are welcome on the individual repositories.</p>
 
 <h2 id="featured">Featured</h2>
 
+<div class="project-list">
+
+
+
+
+
+
+  
+
+  
+
+  
+    
+
+     
 <div class="card" data-style="">
+  
   <a href="https://bionetgen.org" aria-label="BioNetGen" class="card-image">
     <img src="/faeder-lab/images/projects/bionetgen.png" alt="BioNetGen" loading="lazy" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
   </a>
+  
 
   <div class="card-text">
     
@@ -535,11 +511,11 @@ Questions and bug reports are welcome on the individual repositories.</p>
       </p>
     
 
-    
+    <div class="project-links">
       
 
 
-  <div class="tags" data-repo="RuleWorld/bionetgen">
+  <div class="tags">
     
       <a href='/faeder-lab/projects/?search="tag:%20software"' class="tag" data-tooltip='Show items with the tag "software"'>
         software
@@ -548,14 +524,21 @@ Questions and bug reports are welcome on the individual repositories.</p>
   </div>
 
 
-    
+      <a href="https://github.com/RuleWorld/bionetgen" aria-label="BioNetGen on GitHub">GitHub ↗</a>
+    </div>
   </div>
 </div>
 
+  
+    
+
+     
 <div class="card" data-style="">
+  
   <a href="https://ruleworld.github.io/bngplayground/" aria-label="BNG Playground" class="card-image">
     <img src="/faeder-lab/images/projects/playground.png" alt="BNG Playground" loading="lazy" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
   </a>
+  
 
   <div class="card-text">
     
@@ -575,11 +558,11 @@ Questions and bug reports are welcome on the individual repositories.</p>
       </p>
     
 
-    
+    <div class="project-links">
       
 
 
-  <div class="tags" data-repo="jrfaeder/bngplayground">
+  <div class="tags">
     
       <a href='/faeder-lab/projects/?search="tag:%20software"' class="tag" data-tooltip='Show items with the tag "software"'>
         software
@@ -592,14 +575,21 @@ Questions and bug reports are welcome on the individual repositories.</p>
   </div>
 
 
-    
+      <a href="https://github.com/jrfaeder/bngplayground" aria-label="BNG Playground on GitHub">GitHub ↗</a>
+    </div>
   </div>
 </div>
 
+  
+    
+
+     
 <div class="card" data-style="">
+  
   <a href="https://ruleworld.github.io/bionetgen-book/" aria-label="Rule-Based Modeling of Biological Systems" class="card-image">
     <img src="/faeder-lab/images/projects/book.png" alt="Rule-Based Modeling of Biological Systems" loading="lazy" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
   </a>
+  
 
   <div class="card-text">
     
@@ -619,11 +609,11 @@ Questions and bug reports are welcome on the individual repositories.</p>
       </p>
     
 
-    
+    <div class="project-links">
       
 
 
-  <div class="tags" data-repo="RuleWorld/bionetgen-book">
+  <div class="tags">
     
       <a href='/faeder-lab/projects/?search="tag:%20teaching"' class="tag" data-tooltip='Show items with the tag "teaching"'>
         teaching
@@ -632,8 +622,15 @@ Questions and bug reports are welcome on the individual repositories.</p>
   </div>
 
 
-    
+      <a href="https://github.com/RuleWorld/bionetgen-book" aria-label="Rule-Based Modeling of Biological Systems on GitHub">GitHub ↗</a>
+    </div>
   </div>
+</div>
+
+  
+  
+
+
 </div>
   </section>
 
@@ -650,10 +647,23 @@ Questions and bug reports are welcome on the individual repositories.</p>
 
 <h2 id="more-tools">More tools</h2>
 
+<div class="project-list">
+
+
+
+
+
+
+  
+
+  
+
+  
+    
+
+     
 <div class="card" data-style="small">
-  <a href="https://github.com/RuleWorld/PyBioNetGen" aria-label="PyBioNetGen" class="card-image">
-    <img src="" alt="PyBioNetGen" loading="lazy" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
-  </a>
+  
 
   <div class="card-text">
     
@@ -673,11 +683,11 @@ Questions and bug reports are welcome on the individual repositories.</p>
       </p>
     
 
-    
+    <div class="project-links">
       
 
 
-  <div class="tags" data-repo="RuleWorld/PyBioNetGen">
+  <div class="tags">
     
       <a href='/faeder-lab/projects/?search="tag:%20software"' class="tag" data-tooltip='Show items with the tag "software"'>
         software
@@ -686,14 +696,17 @@ Questions and bug reports are welcome on the individual repositories.</p>
   </div>
 
 
-    
+      <a href="https://github.com/RuleWorld/PyBioNetGen" aria-label="PyBioNetGen on GitHub">GitHub ↗</a>
+    </div>
   </div>
 </div>
 
+  
+    
+
+     
 <div class="card" data-style="small">
-  <a href="https://github.com/RuleWorld/nfsim" aria-label="NFsim" class="card-image">
-    <img src="" alt="NFsim" loading="lazy" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
-  </a>
+  
 
   <div class="card-text">
     
@@ -713,11 +726,11 @@ Questions and bug reports are welcome on the individual repositories.</p>
       </p>
     
 
-    
+    <div class="project-links">
       
 
 
-  <div class="tags" data-repo="RuleWorld/nfsim">
+  <div class="tags">
     
       <a href='/faeder-lab/projects/?search="tag:%20software"' class="tag" data-tooltip='Show items with the tag "software"'>
         software
@@ -726,14 +739,17 @@ Questions and bug reports are welcome on the individual repositories.</p>
   </div>
 
 
-    
+      <a href="https://github.com/RuleWorld/nfsim" aria-label="NFsim on GitHub">GitHub ↗</a>
+    </div>
   </div>
 </div>
 
+  
+    
+
+     
 <div class="card" data-style="small">
-  <a href="https://github.com/RuleWorld/BNG_vscode_extension" aria-label="BioNetGen for VS Code" class="card-image">
-    <img src="" alt="BioNetGen for VS Code" loading="lazy" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
-  </a>
+  
 
   <div class="card-text">
     
@@ -753,11 +769,11 @@ Questions and bug reports are welcome on the individual repositories.</p>
       </p>
     
 
-    
+    <div class="project-links">
       
 
 
-  <div class="tags" data-repo="RuleWorld/BNG_vscode_extension">
+  <div class="tags">
     
       <a href='/faeder-lab/projects/?search="tag:%20software"' class="tag" data-tooltip='Show items with the tag "software"'>
         software
@@ -766,14 +782,17 @@ Questions and bug reports are welcome on the individual repositories.</p>
   </div>
 
 
-    
+      <a href="https://github.com/RuleWorld/BNG_vscode_extension" aria-label="BioNetGen for VS Code on GitHub">GitHub ↗</a>
+    </div>
   </div>
 </div>
 
+  
+    
+
+     
 <div class="card" data-style="small">
-  <a href="https://ruleworld.github.io/atomizer/" aria-label="Atomizer" class="card-image">
-    <img src="" alt="Atomizer" loading="lazy" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
-  </a>
+  
 
   <div class="card-text">
     
@@ -793,11 +812,11 @@ Questions and bug reports are welcome on the individual repositories.</p>
       </p>
     
 
-    
+    <div class="project-links">
       
 
 
-  <div class="tags" data-repo="RuleWorld/atomizer">
+  <div class="tags">
     
       <a href='/faeder-lab/projects/?search="tag:%20software"' class="tag" data-tooltip='Show items with the tag "software"'>
         software
@@ -806,14 +825,17 @@ Questions and bug reports are welcome on the individual repositories.</p>
   </div>
 
 
-    
+      <a href="https://github.com/RuleWorld/atomizer" aria-label="Atomizer on GitHub">GitHub ↗</a>
+    </div>
   </div>
 </div>
 
+  
+    
+
+     
 <div class="card" data-style="small">
-  <a href="https://github.com/jrfaeder/RBM_Intro_BioNetGen" aria-label="Intro to Rule-Based Modeling" class="card-image">
-    <img src="" alt="Intro to Rule-Based Modeling" loading="lazy" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
-  </a>
+  
 
   <div class="card-text">
     
@@ -833,11 +855,11 @@ Questions and bug reports are welcome on the individual repositories.</p>
       </p>
     
 
-    
+    <div class="project-links">
       
 
 
-  <div class="tags" data-repo="jrfaeder/RBM_Intro_BioNetGen">
+  <div class="tags">
     
       <a href='/faeder-lab/projects/?search="tag:%20teaching"' class="tag" data-tooltip='Show items with the tag "teaching"'>
         teaching
@@ -846,14 +868,17 @@ Questions and bug reports are welcome on the individual repositories.</p>
   </div>
 
 
-    
+      <a href="https://github.com/jrfaeder/RBM_Intro_BioNetGen" aria-label="Intro to Rule-Based Modeling on GitHub">GitHub ↗</a>
+    </div>
   </div>
 </div>
 
+  
+    
+
+     
 <div class="card" data-style="small">
-  <a href="https://github.com/rpdanko/ezgillespz" aria-label="ezgillespz" class="card-image">
-    <img src="" alt="ezgillespz" loading="lazy" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
-  </a>
+  
 
   <div class="card-text">
     
@@ -873,11 +898,11 @@ Questions and bug reports are welcome on the individual repositories.</p>
       </p>
     
 
-    
+    <div class="project-links">
       
 
 
-  <div class="tags" data-repo="rpdanko/ezgillespz">
+  <div class="tags">
     
       <a href='/faeder-lab/projects/?search="tag:%20software"' class="tag" data-tooltip='Show items with the tag "software"'>
         software
@@ -886,82 +911,27 @@ Questions and bug reports are welcome on the individual repositories.</p>
   </div>
 
 
-    
+      <a href="https://github.com/rpdanko/ezgillespz" aria-label="ezgillespz on GitHub">GitHub ↗</a>
+    </div>
   </div>
+</div>
+
+  
+  
+
+
 </div>
   </section>
 
 
     </main>
-    
-
-
-<footer class="background" style="--image: url('/faeder-lab/images/background.jpg')" data-dark="true" data-size="wide">
-  <!--
-    <div>
-      Extra details like contact info or address
-    </div>
-  -->
-
-  <div>
-    
-      
-      
-      
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="mailto:faeder@pitt.edu" data-tooltip="Email" data-style="bare" aria-label="Email">
-      <i class="icon fa-solid fa-envelope"></i>
-      
-    </a>
-  </div>
-
-
-    
-      
-      
-      
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://orcid.org/0000-0001-8127-609X" data-tooltip="ORCID" data-style="bare" aria-label="ORCID">
-      <i class="icon fa-brands fa-orcid"></i>
-      
-    </a>
-  </div>
-
-
-    
-      
-      
-      
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://github.com/RuleWorld" data-tooltip="GitHub" data-style="bare" aria-label="GitHub">
-      <i class="icon fa-brands fa-github"></i>
-      
-    </a>
-  </div>
-
-
-    
-  </div>
-
-  <div>
-    © 2026
-    Faeder Lab
-      |   Built with
-    <a href="https://github.com/greenelab/lab-website-template">
-      Lab Website Template
-    </a>
-  </div>
-
-  <input type="checkbox" class="dark-toggle" data-tooltip="Dark mode" aria-label="toggle dark mode" oninput="onDarkToggleChange(event)">
+    <footer>
+  <span>© 2026 Faeder Lab · University of Pittsburgh</span>
+  <a href="mailto:faeder@pitt.edu">faeder@pitt.edu</a>
+  <a href="https://orcid.org/0000-0001-8127-609X">ORCID</a>
+  <a href="https://github.com/RuleWorld">GitHub</a>
+  <a href="https://github.com/greenelab/lab-website-template">Lab Website Template</a>
+  <label><input type="checkbox" class="dark-toggle" oninput="onDarkToggleChange(event)"> Dark mode</label>
 </footer>
 
   </body>

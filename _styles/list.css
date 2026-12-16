@@ -1,7 +1,6 @@
-ul,
-ol {
-  margin: 20px 0;
-  padding-left: 40px;
+ul, ol {
+  margin: 10px 0;
+  padding-left: 1.35rem;
 }
 
 ul {
@@ -9,14 +8,12 @@ ul {
 }
 
 li {
-  margin: 5px 0;
-  padding-left: 10px;
-  text-align: justify;
+  margin: 4px 0;
   line-height: var(--spacing);
 }
-li ul,
-li ol {
-  margin: 0;
+
+li::marker {
+  color: var(--primary);
 }
 
 /*# sourceMappingURL=list.css.map */

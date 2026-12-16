@@ -86,18 +86,10 @@
 
 <link rel="alternate" type="application/rss+xml" href="https://jrfaeder.github.io/faeder-lab/feed.xml">
 
-  <!-- Google Fonts -->
-<!-- automatically get url from fonts used in theme file -->
-
-<link rel="preconnect" href="https://fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?display=swap&&family=Barlow:ital,wght@0,200;0,400;0,500;0,600;1,200;1,400;1,500;1,600&amp;family=Roboto+Mono:ital,wght@0,200;0,400;0,500;0,600;1,200;1,400;1,500;1,600&amp;family=Source+Serif%204:ital,wght@0,200;0,400;0,500;0,600;1,200;1,400;1,500;1,600" rel="stylesheet">
-
-<!-- Font Awesome icons (load asynchronously due to size) -->
-
-<link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet" media="none" onload="this.removeAttribute('media'); this.onload = null;">
-<noscript>
-  <link href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" rel="stylesheet">
-</noscript>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&amp;family=Roboto+Mono&amp;family=Source+Serif+4:wght@700&amp;display=swap">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.7.0/css/all.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.7.0/css/all.css"></noscript>
 
   <!-- third party styles -->
 <!-- https://stylishthemes.github.io/Syntax-Themes/pygments/ -->
@@ -208,6 +200,10 @@
 
   
     <link href="/faeder-lab/_styles/highlight.css" rel="stylesheet">
+  
+
+  
+    <link href="/faeder-lab/_styles/home.css" rel="stylesheet">
   
 
   
@@ -350,6 +346,8 @@
 
   
 
+  
+
 
 <!-- include all css in styles folder -->
 
@@ -381,79 +379,31 @@
 </head>
 
   <body>
-    
-
-
-
-
-
-
-
-<header class="background" style="--image: url('/faeder-lab/images/background.jpg')" data-dark="true" data-big>
-  <a href="/faeder-lab/" class="home">
-    
-      <span class="logo">
-        
-          <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 100 100">
-  <g stroke="#7fd3e6" stroke-width="5" stroke-linecap="round">
-    <line x1="28" y1="68" x2="50" y2="30"></line>
-    <line x1="50" y1="30" x2="74" y2="64"></line>
-    <line x1="28" y1="68" x2="74" y2="64"></line>
-  </g>
-  <circle cx="50" cy="30" r="14" fill="#7fd3e6"></circle>
-  <circle cx="28" cy="68" r="12" fill="#f2b84b"></circle>
-  <circle cx="74" cy="64" r="12" fill="#a7e3c4"></circle>
-  <circle cx="62" cy="20" r="5" fill="#ffffff"></circle>
-</svg>
-
-        
-      </span>
+    <header class="masthead">
+  <a class="lab-name" href="/faeder-lab/">Faeder Lab</a>
+  <div class="affiliations">
+    <a href="https://www.csb.pitt.edu/">Computational and Systems Biology</a>
+    <a href="https://www.medschool.pitt.edu/">School of Medicine</a>
+    <a href="https://www.pitt.edu/">University of Pittsburgh</a>
+  </div>
+  <nav aria-label="Main">
     
     
-      <span class="title-text" data-tooltip="Home">
-        
-          <span class="title">Faeder Lab</span>
-        
-        
-          <span class="subtitle">Computational Systems Biology · University of Pittsburgh</span>
-        
-      </span>
-    
-  </a>
-
-  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
-
-  <nav>
-    
-    
+      <a href="/faeder-lab/research/">Research</a>
       
-        <a href="/faeder-lab/research/" data-tooltip="Research areas and publications">
-          Research
-        </a>
+        <a href="/faeder-lab/research/#all-publications">Publications</a>
       
     
-      
-        <a href="/faeder-lab/projects/" data-tooltip="Software, teaching materials, and resources">
-          Software
-        </a>
+      <a href="/faeder-lab/projects/">Software</a>
       
     
-      
-        <a href="/faeder-lab/team/" data-tooltip="Lab members and alumni">
-          Team
-        </a>
+      <a href="/faeder-lab/team/">Team</a>
       
     
-      
-        <a href="/faeder-lab/blog/" data-tooltip="Lab news and announcements">
-          News
-        </a>
+      <a href="/faeder-lab/blog/">News</a>
       
     
-      
-        <a href="/faeder-lab/contact/" data-tooltip="Email and address">
-          Contact
-        </a>
+      <a href="/faeder-lab/contact/">Contact</a>
       
     
   </nav>
@@ -477,480 +427,134 @@
   
 
   <section class="background" data-size="page">
-    <h1 id="modeling-how-cells-process-information">Modeling how cells process information</h1>
-
-<p>We build mathematical models and computational tools to understand how cells sense, process, and respond to information.
-Our work combines <strong>rule-based modeling</strong>, <strong>stochastic simulation</strong>, and <strong>statistical inference</strong> with close experimental collaborations in immunology, virology, and cell signaling.
-We develop and maintain <a href="https://bionetgen.org">BioNetGen</a>, a widely used open-source platform for rule-based modeling, and an open textbook, <a href="https://ruleworld.github.io/bionetgen-book/"><em>Rule-Based Modeling of Biological Systems</em></a>.</p>
-
-<div class="button-wrapper">
-    <a class="button" href="/faeder-lab/research" data-style="" data-flip="" aria-label="fa-solid fa-arrow-right">
-      <i class="icon fa-solid fa-arrow-right"></i>
-      
-        <span>Our research</span>
-      
-    </a>
-  </div>
-
-<div class="button-wrapper">
-    <a class="button" href="/faeder-lab/team" data-style="bare" data-flip="" aria-label="fa-solid fa-user-plus">
-      <i class="icon fa-solid fa-user-plus"></i>
-      
-        <span>Join us</span>
-      
-    </a>
-  </div>
-  </section>
-
-  
-  
-  
-
-  <section class="background" data-size="page">
-    <!--
-  <background></background>
-  <dark></dark>
-  <size></size>
--->
-
-<div class="feature">
-  <a href="/faeder-lab/research" class="feature-image" aria-label="Research">
-    <img src="/faeder-lab/images/projects/bionetgen.png" loading="lazy" alt="Research" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
-  </a>
-  <div class="feature-text">
-    
-      <p class="feature-title">Research</p>
-    
-    
-<p>From receptor signaling and cytokine networks to viral replication and gene expression, we build mechanistic models that are detailed enough to test against data and make predictions.</p>
-
-<div class="button-wrapper">
-    <a class="button" href="/faeder-lab/research" data-style="bare" data-flip="" aria-label="fa-solid fa-arrow-right">
-      <i class="icon fa-solid fa-arrow-right"></i>
-      
-        <span>Research areas and publications</span>
-      
-    </a>
-  </div>
-
-
-  </div>
+    <div class="lab-banner">
+  <h1>Modeling how cells <span>process information</span>
+</h1>
 </div>
 
-<div class="feature" data-flip="">
-  <a href="/faeder-lab/projects" class="feature-image" aria-label="Software">
-    <img src="/faeder-lab/images/projects/playground.png" loading="lazy" alt="Software" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
-  </a>
-  <div class="feature-text">
-    
-      <p class="feature-title">Software</p>
-    
-    
-<p>BioNetGen, NFsim, PyBioNetGen, BNG Playground, and an <a href="https://ruleworld.github.io/bionetgen-book/">open textbook</a> on rule-based modeling. Our software is free, open source, and used by modeling groups around the world.</p>
-
-<div class="button-wrapper">
-    <a class="button" href="/faeder-lab/projects" data-style="bare" data-flip="" aria-label="fa-solid fa-arrow-right">
-      <i class="icon fa-solid fa-arrow-right"></i>
-      
-        <span>Software and resources</span>
-      
+<div class="overview">
+  <div class="intro">
+    <a class="pi-photo" href="/faeder-lab/members/james-faeder.html">
+      <img src="/faeder-lab/images/team/james-faeder.jpg" alt="James R. Faeder" width="168" height="168">
     </a>
-  </div>
-
-
-  </div>
-</div>
-
-<div class="feature">
-  <a href="/faeder-lab/team" class="feature-image" aria-label="Team">
-    <img src="/faeder-lab/images/team/james-faeder.jpg" loading="lazy" alt="Team" onerror="this.src = '/faeder-lab/images/fallback.svg'; this.onerror = null;">
-  </a>
-  <div class="feature-text">
-    
-      <p class="feature-title">Team</p>
-    
-    
-<p>Postdocs, graduate students in CPCB, Physics, and other programs, Master’s students, and undergraduates, along with more than two decades of alumni.</p>
-
-<div class="button-wrapper">
-    <a class="button" href="/faeder-lab/team" data-style="bare" data-flip="" aria-label="fa-solid fa-arrow-right">
-      <i class="icon fa-solid fa-arrow-right"></i>
-      
-        <span>Meet the team</span>
-      
-    </a>
-  </div>
-
-
-  </div>
-</div>
-  </section>
-
-  
-  
-  
-
-  <section class="background" data-size="page">
-    <!--
-  <background></background>
-  <dark></dark>
-  <size></size>
--->
-
-<h2 id="news">News</h2>
-
-<div class="post-excerpt-container">
-  <div class="post-excerpt">
-    
-    
-    
-
-    
-
-    <div class="post-excerpt-text">
-      <a href="/faeder-lab/2026/12/15/s2f-preprint.html">Signaling-informed sequence-to-function model posted on bioRxiv</a>
-
-      <div class="post-info">
-  
-
-  
-  
-
-  
-    <span data-tooltip="Originally published on">
-      <i class="icon fa-regular fa-calendar"></i>
-      <span>December 15, 2026</span>
-    </span>
-  
-
-  
-</div>
-
-
-  
-
-
-  <div class="tags">
-    
-      <a href='/faeder-lab/blog?search="tag:%20publications"' class="tag" data-tooltip='Show items with the tag "publications"'>
-        publications
-      </a>
-    
-  </div>
-
-
-
-
-
-      
-      
-      <p data-search="Anamarie Martinez-Turak s preprint, A signaling-informed sequence-to-function model predicts STAT-specific regulatory logic, is now on bioRxiv.The model predicts cytokine-induced gene expression in macrophages from DNA sequence together with measured signaling dynamics, so it can generalize to cytokine conditions it was never trained on and point to the regulatory sequence features that depend on each signaling input.The work is a collaboration with the labs of Rachel Gottschalk and Maria Chikina, with Yaxuan Yang, Ali Tuğrul Balcı and Caroline Larkin.">
-        Anamarie Martinez-Turak’s preprint, A signaling-informed sequence-to-function model predicts STAT-specific regulatory logic, is now on bioRxiv.
-The model predicts cytokine-induced gene expression in macrophages from DNA sequence together with measured signaling dynamics, so it can generalize to cytokine conditions it was never trained on and point to the regulatory sequence features that depend on each signaling input.
-The work is a collaboration with the labs of Rachel Gottschalk and Maria Chikina, with Yaxuan Yang, Ali Tuğrul Balcı and Caroline Larkin.
-
-      </p>
+    <div>
+      <h2><a href="/faeder-lab/members/james-faeder.html">James R. Faeder, PhD</a></h2>
+      <div class="position">Principal Investigator · Associate Professor</div>
+      <p>We build mathematical models to understand how cells sense and respond to signals. We combine rule-based modeling, stochastic simulation, and statistical inference with experiments in immunology, virology, and cell signaling.</p>
+      <p>We develop <a href="https://bionetgen.org">BioNetGen</a>, an open-source platform for modeling biochemical systems, and maintain an <a href="https://ruleworld.github.io/bionetgen-book/">open textbook</a> on rule-based modeling.</p>
+      <div class="quick-links">
+        <a href="/faeder-lab/research/">Research areas</a>
+        <a href="/faeder-lab/team/">Meet the team</a>
+        <a href="/faeder-lab/team/#join-the-lab">Join the lab</a>
+      </div>
     </div>
   </div>
-</div>
-
-<div class="post-excerpt-container">
-  <div class="post-excerpt">
-    
-    
-    
-
-    
-
-    <div class="post-excerpt-text">
-      <a href="/faeder-lab/2026/12/01/bionetgen-3-alpha.html">BioNetGen 3 alpha released</a>
-
-      <div class="post-info">
-  
-
-  
-  
-
-  
-    <span data-tooltip="Originally published on">
-      <i class="icon fa-regular fa-calendar"></i>
-      <span>December 01, 2026</span>
-    </span>
-  
-
-  
-</div>
-
-
-  
-
-
-  <div class="tags">
-    
-      <a href='/faeder-lab/blog?search="tag:%20software"' class="tag" data-tooltip='Show items with the tag "software"'>
-        software
-      </a>
-    
-  </div>
-
-
-
-
-
-      
-      
-      <p data-search="The first alpha of BioNetGen 3, led by Achyudhan Kutuva, is out and announced on bionetgen.org.It is a redesign of the modeling engine with its own network generator, and it folds in the Atomizer for translating SBML models into rule-based form.Install it with pip install --pre bionetgen; the source is at RuleWorld BNG3.This is an alpha, so BioNetGen 2.9.5 remains the stable release we recommend for everyday use.">
-        The first alpha of BioNetGen 3, led by Achyudhan Kutuva, is out and announced on bionetgen.org.
-It is a redesign of the modeling engine with its own network generator, and it folds in the Atomizer for translating SBML models into rule-based form.
-Install it with pip install --pre bionetgen; the source is at RuleWorld/BNG3.
-
-      </p>
+  <div class="updates">
+    <div class="section-title">
+      <h2>Lab news</h2>
+      <a href="/faeder-lab/blog/">All news →</a>
     </div>
-  </div>
-</div>
-
-<div class="post-excerpt-container">
-  <div class="post-excerpt">
     
+      <div class="news-item">
+        <time datetime="2026-12-15">Dec 15, 2026</time>
+        <a href="/faeder-lab/2026/12/15/s2f-preprint.html">Signaling-informed sequence-to-function model posted on bioRxiv</a>
+      </div>
     
+      <div class="news-item">
+        <time datetime="2026-12-01">Dec 1, 2026</time>
+        <a href="/faeder-lab/2026/12/01/bionetgen-3-alpha.html">BioNetGen 3 alpha released</a>
+      </div>
     
-
-    
-
-    <div class="post-excerpt-text">
-      <a href="/faeder-lab/2026/11/01/welcome-robin-danko.html">Welcome, Robin Danko</a>
-
-      <div class="post-info">
-  
-
-  
-  
-
-  
-    <span data-tooltip="Originally published on">
-      <i class="icon fa-regular fa-calendar"></i>
-      <span>November 01, 2026</span>
-    </span>
-  
-
-  
-</div>
-
-
-  
-
-
-  <div class="tags">
-    
-      <a href='/faeder-lab/blog?search="tag:%20people"' class="tag" data-tooltip='Show items with the tag "people"'>
-        people
-      </a>
+      <div class="news-item">
+        <time datetime="2026-11-01">Nov 1, 2026</time>
+        <a href="/faeder-lab/2026/11/01/welcome-robin-danko.html">Welcome, Robin Danko</a>
+      </div>
     
   </div>
-
-
-
-
-
-      
-      
-      <p data-search="Robin Danko, Ph.D., has joined the lab as a postdoctoral fellow.Robin brings a background in econometrics and statistical inference to our work on exact stochastic simulation and model calibration for large-scale models of cellular systems.">
-        Robin Danko, Ph.D., has joined the lab as a postdoctoral fellow.
-Robin brings a background in econometrics and statistical inference to our work on exact stochastic simulation and model calibration for large-scale models of cellular systems.
-
-      </p>
+  <div class="selected-papers">
+    <div class="section-title">
+      <h2>Selected publications</h2>
+      <a href="/faeder-lab/research/#all-publications">All publications →</a>
     </div>
-  </div>
-</div>
-
-<div class="post-excerpt-container">
-  <div class="post-excerpt">
     
+      <div class="paper">
+        <a href="https://doi.org/hcshhd">Mathematical modeling of processive Ras activation by SOS reveals a general mechanism for digital signaling</a>
+        <div>Katherine A. Yonosh, James R. Faeder · <em>npj Systems Biology and Applications</em> (2026)</div>
+      </div>
     
+      <div class="paper">
+        <a href="https://doi.org/hcshhg">A detailed kinetic model of Eastern equine encephalitis virus replication in a susceptible host cell</a>
+        <div>Caroline I. Larkin, Matthew D. Dunn, Jason E. Shoemaker, William B. Klimstra, James R. Faeder · <em>PLOS Computational Biology</em> (2025)</div>
+      </div>
     
-
+      <div class="paper">
+        <a href="https://doi.org/hcshhm">MCell4 with BioNetGen: A Monte Carlo simulator of rule-based reaction-diffusion systems with Python interface</a>
+        <div>Adam Husar, Mariam Ordyan, Guadalupe C. Garcia, ..., Thomas M. Bartol, Mary B. Kennedy, Terrence J. Sejnowski · <em>PLOS Computational Biology</em> (2024)</div>
+      </div>
     
-
-    <div class="post-excerpt-text">
-      <a href="/faeder-lab/2026/10/14/processive-ras-npj.html">Processive Ras activation published in npj Systems Biology and Applications</a>
-
-      <div class="post-info">
-  
-
-  
-  
-
-  
-    <span data-tooltip="Originally published on">
-      <i class="icon fa-regular fa-calendar"></i>
-      <span>October 14, 2026</span>
-    </span>
-  
-
-  
-</div>
-
-
-  
-
-
-  <div class="tags">
+      <div class="paper">
+        <a href="https://doi.org/hcshhn">Predicting gene-level sensitivity to JAK-STAT signaling perturbation using a mechanistic-to-machine learning framework</a>
+        <div>Neha Cheemalavagu, Karsen E. Shoger, Yuqi M. Cao, ..., Samuel A. Botta, James R. Faeder, Rachel A. Gottschalk · <em>Cell Systems</em> (2024)</div>
+      </div>
     
-      <a href='/faeder-lab/blog?search="tag:%20publications"' class="tag" data-tooltip='Show items with the tag "publications"'>
-        publications
-      </a>
+      <div class="paper">
+        <a href="https://doi.org/f9b3z6">BioNetGen 2.2: advances in rule-based modeling</a>
+        <div>Leonard A. Harris, Justin S. Hogg, José-Juan Tapia, ..., Dipak Barua, Robert P. Sheehan, James R. Faeder · <em>Bioinformatics</em> (2016)</div>
+      </div>
     
   </div>
-
-
-
-
-
-      
-      
-      <p data-search="Our paper with Katie Yonosh, Mathematical modeling of processive Ras activation by SOS reveals a general mechanism for digital signaling, is now published in npj Systems Biology and Applications.">
-        Our paper with Katie Yonosh, Mathematical modeling of processive Ras activation by SOS reveals a general mechanism for digital signaling, is now published in npj Systems Biology and Applications.
-
-      </p>
+  <div class="tools">
+    <div class="section-title">
+      <h2>Software &amp; resources</h2>
+      <a href="/faeder-lab/projects/">All tools →</a>
     </div>
+    
+      
+        <a class="tool" href="https://bionetgen.org">
+          <img src="/faeder-lab/images/projects/bionetgen.png" alt="" width="66" height="62" loading="lazy">
+          <span><strong>BioNetGen</strong>Rule-based modeling framework</span>
+        </a>
+      
+    
+      
+        <a class="tool" href="https://ruleworld.github.io/bngplayground/">
+          <img src="/faeder-lab/images/projects/playground.png" alt="" width="66" height="62" loading="lazy">
+          <span><strong>BNG Playground</strong>Rule-based modeling in the browser</span>
+        </a>
+      
+    
+      
+        <a class="tool" href="https://ruleworld.github.io/bionetgen-book/">
+          <img src="/faeder-lab/images/projects/book.png" alt="" width="66" height="62" loading="lazy">
+          <span><strong>Rule-Based Modeling of Biological Systems</strong>Open book and course</span>
+        </a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
   </div>
 </div>
-
-<div class="post-excerpt-container">
-  <div class="post-excerpt">
-    
-    
-    
-
-    
-
-    <div class="post-excerpt-text">
-      <a href="/faeder-lab/2026/09/15/new-lab-members.html">New lab members for Fall 2026</a>
-
-      <div class="post-info">
-  
-
-  
-  
-
-  
-    <span data-tooltip="Originally published on">
-      <i class="icon fa-regular fa-calendar"></i>
-      <span>September 15, 2026</span>
-    </span>
-  
-
-  
-</div>
-
-
-  
-
-
-  <div class="tags">
-    
-      <a href='/faeder-lab/blog?search="tag:%20people"' class="tag" data-tooltip='Show items with the tag "people"'>
-        people
-      </a>
-    
-  </div>
-
-
-
-
-
-      
-      
-      <p data-search="This fall we welcomed Samiran Chakraborti, a Ph.D. student in Physics, and Karen Rodrigues, an undergraduate in Pitt s Computational Biology program.They join Master s students Nikita Rajesh CMU and Tianyi Zhang Pitt , who started in January.">
-        This fall we welcomed Samiran Chakraborti, a Ph.D. student in Physics, and Karen Rodrigues, an undergraduate in Pitt’s Computational Biology program.
-They join Master’s students Nikita Rajesh (CMU) and Tianyi Zhang (Pitt), who started in January.
-
-      </p>
-    </div>
-  </div>
-</div>
-
-<div class="button-wrapper">
-    <a class="button" href="/faeder-lab/blog" data-style="bare" data-flip="" aria-label="fa-solid fa-arrow-right">
-      <i class="icon fa-solid fa-arrow-right"></i>
-      
-        <span>All news</span>
-      
-    </a>
-  </div>
   </section>
 
 
     </main>
-    
-
-
-<footer class="background" style="--image: url('/faeder-lab/images/background.jpg')" data-dark="true" data-size="wide">
-  <!--
-    <div>
-      Extra details like contact info or address
-    </div>
-  -->
-
-  <div>
-    
-      
-      
-      
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="mailto:faeder@pitt.edu" data-tooltip="Email" data-style="bare" aria-label="Email">
-      <i class="icon fa-solid fa-envelope"></i>
-      
-    </a>
-  </div>
-
-
-    
-      
-      
-      
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://orcid.org/0000-0001-8127-609X" data-tooltip="ORCID" data-style="bare" aria-label="ORCID">
-      <i class="icon fa-brands fa-orcid"></i>
-      
-    </a>
-  </div>
-
-
-    
-      
-      
-      
-
-
-
-  <div class="button-wrapper">
-    <a class="button" href="https://github.com/RuleWorld" data-tooltip="GitHub" data-style="bare" aria-label="GitHub">
-      <i class="icon fa-brands fa-github"></i>
-      
-    </a>
-  </div>
-
-
-    
-  </div>
-
-  <div>
-    © 2026
-    Faeder Lab
-      |   Built with
-    <a href="https://github.com/greenelab/lab-website-template">
-      Lab Website Template
-    </a>
-  </div>
-
-  <input type="checkbox" class="dark-toggle" data-tooltip="Dark mode" aria-label="toggle dark mode" oninput="onDarkToggleChange(event)">
+    <footer>
+  <span>© 2026 Faeder Lab · University of Pittsburgh</span>
+  <a href="mailto:faeder@pitt.edu">faeder@pitt.edu</a>
+  <a href="https://orcid.org/0000-0001-8127-609X">ORCID</a>
+  <a href="https://github.com/RuleWorld">GitHub</a>
+  <a href="https://github.com/greenelab/lab-website-template">Lab Website Template</a>
+  <label><input type="checkbox" class="dark-toggle" oninput="onDarkToggleChange(event)"> Dark mode</label>
 </footer>
 
   </body>
