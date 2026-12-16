@@ -1,5 +1,6 @@
 ---
 name: Alex DiBiasi
+image: images/team/alex-dibiasi.jpg
 role: phd
 ---
 
