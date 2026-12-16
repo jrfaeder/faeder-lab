@@ -1,0 +1,42 @@
+.post-excerpt {
+  display: flex;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.post-excerpt-image {
+  flex: 0 0 150px;
+}
+
+.post-excerpt-text {
+  min-width: 0;
+}
+
+.post-excerpt-text > a:first-child {
+  display: block;
+}
+
+.post-excerpt-text > .post-info, .post-excerpt-text > .tags {
+  display: inline-flex;
+  margin: 6px 12px 0 0;
+}
+
+.post-excerpt-text > p {
+  margin: 6px 0 0;
+}
+
+.post-title {
+  font-family: var(--post-title);
+}
+
+@media (max-width: 550px) {
+  .post-excerpt {
+    flex-direction: column;
+  }
+  .post-excerpt-image {
+    flex-basis: auto;
+  }
+}
+
+/*# sourceMappingURL=post-excerpt.css.map */

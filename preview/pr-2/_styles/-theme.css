@@ -1,0 +1,51 @@
+:root {
+  --royal: #003594;
+  --gold: #ffb81c;
+  --navy: #00205b;
+  --page-width: 1120px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --title: "Roboto", Arial, sans-serif;
+  --heading: var(--title);
+  --body: var(--title);
+  --code: "Roboto Mono", monospace;
+  --post-title: "Source Serif 4", Georgia, serif;
+  --large: 1.15rem;
+  --xl: 1.35rem;
+  --xxl: 1.65rem;
+  --thin: 400;
+  --regular: 400;
+  --semi-bold: 600;
+  --bold: 700;
+  --spacing: 1.55;
+  --compact: 1.4;
+  --rounded: 3px;
+  --shadow: 0 1px 4px var(--overlay);
+  --transition: 0.15s ease;
+}
+
+[data-dark=false] {
+  --primary: var(--royal);
+  --secondary: #eaf1fc;
+  --text: #222b39;
+  --background: #fff;
+  --background-alt: #f5f7fb;
+  --light-gray: #d6deea;
+  --gray: #57657a;
+  --dark-gray: #414e62;
+  --overlay: #001e521c;
+}
+
+[data-dark=true] {
+  color-scheme: dark;
+  --primary: #a8ccff;
+  --secondary: #203d63;
+  --text: #f3f6fc;
+  --background: #101c30;
+  --background-alt: #182943;
+  --light-gray: #3b5270;
+  --gray: #bdcce0;
+  --dark-gray: #d2ddec;
+  --overlay: #0003;
+}
+
+/*# sourceMappingURL=-theme.css.map */

@@ -1,0 +1,25 @@
+.dark-toggle {
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--gray);
+  border-radius: 1em;
+  appearance: none;
+  padding: 2px;
+}
+
+.dark-toggle::before {
+  display: block;
+  content: "";
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--primary);
+}
+
+.dark-toggle:checked::before {
+  transform: translateX(14px);
+  background: var(--gold);
+}
+
+/*# sourceMappingURL=dark-toggle.css.map */

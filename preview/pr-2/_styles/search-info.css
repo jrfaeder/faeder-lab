@@ -1,0 +1,19 @@
+.search-info {
+  font-size: 0.94rem;
+  margin: 12px 0;
+}
+
+.search-info:empty {
+  display: none;
+}
+
+.search-info button {
+  background: none;
+  color: var(--primary);
+  border: none;
+  text-decoration: underline;
+  padding: 0 0 0 12px;
+  font: inherit;
+}
+
+/*# sourceMappingURL=search-info.css.map */

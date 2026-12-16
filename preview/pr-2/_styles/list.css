@@ -1,0 +1,19 @@
+ul, ol {
+  margin: 10px 0;
+  padding-left: 1.35rem;
+}
+
+ul {
+  list-style-type: square;
+}
+
+li {
+  margin: 4px 0;
+  line-height: var(--spacing);
+}
+
+li::marker {
+  color: var(--primary);
+}
+
+/*# sourceMappingURL=list.css.map */

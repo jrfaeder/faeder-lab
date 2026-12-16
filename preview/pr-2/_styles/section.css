@@ -1,0 +1,26 @@
+main > section {
+  padding: 22px 0 0;
+  overflow-wrap: anywhere;
+}
+
+main > section > :first-child {
+  margin-top: 0;
+}
+
+main > section > :last-child {
+  margin-bottom: 0;
+}
+
+section[data-size=wide] {
+  padding-inline: var(--gutter);
+}
+
+section[data-size=full] {
+  padding: 0;
+}
+
+[id] {
+  scroll-margin-top: 16px;
+}
+
+/*# sourceMappingURL=section.css.map */
