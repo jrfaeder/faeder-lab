@@ -33,6 +33,31 @@
   tags:
     - software
 
+# --- preprints not yet in the ORCID record ---
+
+# bioRxiv, 15 Dec 2026. Deliberately no `id`: the DOI 10.64898/2026.12.13.773671
+# is not registered with doi.org yet, so Manubot cannot cite it and an `id` here
+# would fail the citation build (and with it the site deploy). Fields below come
+# from the bioRxiv API. Swap in `- id: doi:10.64898/2026.12.13.773671` once the
+# DOI resolves. Leave `group` unset: the no-id rule in _cite/cite.py then drops
+# this entry by itself once the journal version reaches ORCID.
+- title: "A signaling-informed sequence-to-function model predicts STAT-specific regulatory logic"
+  authors:
+    - Anamarie R. Martinez-Turak
+    - Yaxuan Yang
+    - Ali Tuğrul Balcı
+    - Caroline I. Larkin
+    - James R. Faeder
+    - Maria Chikina
+    - Rachel A. Gottschalk
+  publisher: bioRxiv
+  type: preprint
+  date: 2026-12-15
+  link: https://www.biorxiv.org/content/10.64898/2026.12.13.773671v1
+  description: A sequence-to-function model that predicts cytokine-induced gene expression in macrophages from DNA sequence together with measured signaling dynamics, and generalizes to cytokine conditions it was not trained on.
+  tags:
+    - cytokine signaling
+
 # --- corrections to the ORCID record ---
 
 # misattributed (D. E. Butts, nursing paper); not a Faeder publication
