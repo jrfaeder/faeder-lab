@@ -68,3 +68,11 @@
   repo: jrfaeder/RBM_Intro_BioNetGen
   tags:
     - teaching
+
+- title: ezgillespz
+  subtitle: Exact stochastic simulation on CPUs and GPUs
+  link: https://github.com/rpdanko/ezgillespz
+  description: An engine for exact stochastic simulation of large reaction networks and rule-based models, running the same kernels on CPUs, NVIDIA GPUs and Apple GPUs with identical results. Free for academic researchers under a University of Pittsburgh license.
+  repo: rpdanko/ezgillespz
+  tags:
+    - software

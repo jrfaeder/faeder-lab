@@ -7,8 +7,8 @@ nav:
 
 # {% include icon.html icon="fa-solid fa-code" %}Software
 
-All of our software is free and open source.
-Most of it lives in the [RuleWorld](https://github.com/RuleWorld) organization on GitHub.
+All of our software is free to use and download, and most of it is open source; ezgillespz is free for academic researchers.
+Most of our repositories live in the [RuleWorld](https://github.com/RuleWorld) organization on GitHub.
 Questions and bug reports are welcome on the individual repositories.
 
 {% include tags.html tags="software, teaching" %}
