@@ -46,3 +46,16 @@
 # ORCID has no date for this chapter (Adv Exp Med Biol 640, 2008)
 - id: doi:10.1007/978-0-387-09789-3_8
   date: 2008-01-01
+
+# Distinguish the publisher's correction from the original article (JB.05343-11).
+- id: doi:10.1128/JB.06146-11
+  title: "Erratum: Synergism between Different Germinant Receptors in the Germination of Bacillus subtilis Spores"
+
+# The DOI metadata lost the title of abstract 236 and the cluster-size
+# subscripts in two papers. Restore the titles from ORCID's work summaries.
+- id: doi:10.1016/J.CYTO.2013.06.239
+  title: "Computational model for mechanistic investigation of negative feedback in Interleukin-17 receptor signaling"
+- id: doi:10.1016/S0301-0104(98)00309-7
+  title: "Modeling structure and dynamics of solvated molecular ions: Photodissociation and recombination in I<sub>2</sub><sup>−</sup>(CO<sub>2</sub>)<sub><i>n</i></sub>"
+- id: doi:10.1016/S0009-2614(97)00335-7
+  title: "Charge flow and solvent dynamics in the photodissociation of cluster ions: A nonadiabatic molecular dynamics study of I<sub>2</sub><sup>−</sup>·Ar<sub><i>n</i></sub>"

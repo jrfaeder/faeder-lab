@@ -1,24 +1,7 @@
 ---
 ---
 
-ul,
-ol {
-  margin: 20px 0;
-  padding-left: 40px;
-}
-
-ul {
-  list-style-type: square;
-}
-
-li {
-  margin: 5px 0;
-  padding-left: 10px;
-  text-align: justify;
-  line-height: var(--spacing);
-
-  ul,
-  ol {
-    margin: 0;
-  }
-}
+ul, ol { margin: 10px 0; padding-left: 1.35rem; }
+ul { list-style-type: square; }
+li { margin: 4px 0; line-height: var(--spacing); }
+li::marker { color: var(--primary); }

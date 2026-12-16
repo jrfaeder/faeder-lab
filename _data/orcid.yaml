@@ -1,2 +1,23 @@
 # publications are pulled automatically from this ORCID record
 - orcid: 0000-0001-8127-609X
+  # Scopus-only records. Use a matching DOI when it is already in ORCID,
+  # otherwise fill in the missing bibliography using the proceedings.
+  scopus:
+    2-s2.0-0032276159:
+      id: doi:10.1016/S0301-0104(98)00309-7
+    2-s2.0-0031574885:
+      id: doi:10.1016/S0009-2614(97)00335-7
+    2-s2.0-0030573101:
+      id: doi:10.1016/S0009-2614(96)01162-1
+    2-s2.0-84872298430:
+      authors: [Natasa Miskov-Zivanov, James R. Faeder, Chris J. Myers, Herbert M. Sauro]
+      publisher: IEEE/ACM International Conference on Computer-Aided Design (ICCAD)
+      link: https://dblp.org/rec/conf/iccad/Miskov-ZivanovFMS12
+    2-s2.0-84883563766:
+      authors: [Haijun Gong, Qinsi Wang, Paolo Zuliani, James Faeder, Michael Lotze, Edmund Clarke]
+      publisher: International Conference on Bioinformatics and Computational Biology (BICoB)
+      link: https://www.cs.cmu.edu/~qinsiw/papers/pcc01.pdf
+    2-s2.0-36549008035:
+      authors: [Michael L. Blinov, Jin Yang, James R. Faeder, William S. Hlavacek]
+      publisher: Transactions on Computational Systems Biology VII
+      link: https://doi.org/10.1007/11905455_5

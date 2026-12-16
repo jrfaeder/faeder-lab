@@ -5,7 +5,7 @@ nav:
   tooltip: Lab news and announcements
 ---
 
-# {% include icon.html icon="fa-solid fa-newspaper" %}News
+# News
 
 New members, papers, software releases, and other lab news.
 
