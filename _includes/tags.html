@@ -14,7 +14,7 @@
   <div
     class="tags"
     {% if include.repo %}
-      data-repo="{{ include.repo | xml_escape }}"
+      data-link="{{ link | relative_url }}" data-repo="{{ include.repo | xml_escape }}"
     {% endif %}
   >
     {% for tag in tags %}

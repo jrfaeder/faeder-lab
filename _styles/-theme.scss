@@ -1,55 +1,52 @@
 ---
 ---
 
-// colors
-[data-dark="false"] {
-  --primary: #0f6e8c;
-  --secondary: #7fd3e6;
-  --text: #000000;
-  --background: #ffffff;
-  --background-alt: #fafafa;
-  --light-gray: #e0e0e0;
-  --gray: #808080;
-  --dark-gray: #404040;
-  --overlay: #00000020;
-}
-[data-dark="true"] {
-  --primary: #5cc4dc;
-  --secondary: #0f5f6e;
-  --text: #ffffff;
-  --background: #181818;
-  --background-alt: #1c1c1c;
-  --light-gray: #404040;
-  --gray: #808080;
-  --dark-gray: #b0b0b0;
-  --overlay: #ffffff10;
-}
-
 :root {
-  // font families
-  --title: "Barlow", sans-serif;
-  --heading: "Barlow", sans-serif;
-  --body: "Barlow", sans-serif;
+  --royal: #003594;
+  --gold: #ffb81c;
+  --navy: #00205b;
+  --page-width: 1120px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --title: "Roboto", Arial, sans-serif;
+  --heading: var(--title);
+  --body: var(--title);
   --code: "Roboto Mono", monospace;
-  --post-title: "Source Serif 4", serif;
-
-  // font sizes
-  --large: 1.2rem;
-  --xl: 1.4rem;
-  --xxl: 1.6rem;
-
-  // font weights
-  --thin: 200;
+  --post-title: "Source Serif 4", Georgia, serif;
+  --large: 1.15rem;
+  --xl: 1.35rem;
+  --xxl: 1.65rem;
+  --thin: 400;
   --regular: 400;
-  --semi-bold: 500;
-  --bold: 600;
-
-  // text line spacing
-  --spacing: 2;
-  --compact: 1.5;
-
-  // effects
+  --semi-bold: 600;
+  --bold: 700;
+  --spacing: 1.55;
+  --compact: 1.4;
   --rounded: 3px;
-  --shadow: 0 0 10px 0 var(--overlay);
-  --transition: 0.2s ease;
+  --shadow: 0 1px 4px var(--overlay);
+  --transition: 0.15s ease;
+}
+
+[data-dark="false"] {
+  --primary: var(--royal);
+  --secondary: #eaf1fc;
+  --text: #222b39;
+  --background: #fff;
+  --background-alt: #f5f7fb;
+  --light-gray: #d6deea;
+  --gray: #57657a;
+  --dark-gray: #414e62;
+  --overlay: #001e521c;
+}
+
+[data-dark="true"] {
+  color-scheme: dark;
+  --primary: #a8ccff;
+  --secondary: #203d63;
+  --text: #f3f6fc;
+  --background: #101c30;
+  --background-alt: #182943;
+  --light-gray: #3b5270;
+  --gray: #bdcce0;
+  --dark-gray: #d2ddec;
+  --overlay: #0003;
 }

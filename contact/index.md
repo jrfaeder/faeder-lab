@@ -5,29 +5,26 @@ nav:
   tooltip: Email and address
 ---
 
-# {% include icon.html icon="fa-regular fa-envelope" %}Contact
+# Contact
 
-**James R. Faeder, Ph.D.**  
-Department of Computational and Systems Biology  
-University of Pittsburgh School of Medicine
+<div class="contact-info" markdown="1">
 
-{%
-  include button.html
-  type="email"
-  text="faeder@pitt.edu"
-  link="faeder@pitt.edu"
-%}
-{%
-  include button.html
-  type="address"
-  text="Fifth and Halket Building, Room 10-182, 3396 Fifth Avenue, Pittsburgh, PA 15260"
-  tooltip="Location on Google Maps"
-  link="https://www.google.com/maps/search/?api=1&query=3396+Fifth+Avenue+Pittsburgh+PA+15213"
-%}
+## James R. Faeder, PhD
+
+Department of Computational and Systems Biology<br>
+University of Pittsburgh School of Medicine<br>
+[faeder@pitt.edu](mailto:faeder@pitt.edu)
+
+**Office**<br>
+Fifth and Halket Building, Room 10-182<br>
+3396 Fifth Avenue, Pittsburgh, PA 15260<br>
+[View on Google Maps ↗](https://www.google.com/maps/search/?api=1&query=3396+Fifth+Avenue+Pittsburgh+PA+15213)
+
+</div>
 
 {% include section.html %}
 
-### Elsewhere
+## Elsewhere
 
 - [Department of Computational and Systems Biology](https://www.csb.pitt.edu/)
 - [Joint CMU–Pitt PhD Program in Computational Biology](https://www.compbio.cmu.edu/)

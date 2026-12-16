@@ -5,7 +5,13 @@ nav:
   tooltip: Research areas and publications
 ---
 
-# {% include icon.html icon="fa-solid fa-microscope" %}Research
+# Research
+
+<div class="quick-links">
+  <a href="#research-areas">Research areas</a>
+  <a href="#highlighted-publications">Highlighted publications</a>
+  <a href="#all-publications">All publications</a>
+</div>
 
 Cells make decisions using networks of interacting proteins, genes, and small molecules.
 Even a single receptor can give rise to thousands of distinct molecular complexes, which is why conventional reaction-network models break down.
@@ -15,6 +21,8 @@ We develop the theory, algorithms, and software for building, simulating, and ca
 {% include section.html %}
 
 ## Research areas
+
+<div class="research-areas" markdown="1">
 
 ### Rule-based modeling and simulation methods
 We develop [BioNetGen](https://bionetgen.org) (see our open textbook, [*Rule-Based Modeling of Biological Systems*](https://ruleworld.github.io/bionetgen-book/)) and related tools for specifying, simulating, and analyzing rule-based models, including network-free simulation (NFsim), hybrid particle/population methods, and spatial simulation through MCell4.
@@ -42,19 +50,36 @@ We adapt rare-event sampling methods, such as weighted ensemble, to biochemical 
 ### Gene expression
 In collaboration with the Subramaniam lab at Fred Hutch, we are developing detailed rule-based models of transcription and translation.
 
+</div>
+
 {% include section.html %}
 
 ## Highlighted publications
 
-{% include list.html data="citations" component="citation" style="rich" filter="group == 'highlighted'" %}
+{% assign highlights = site.data.citations | where: "group", "highlighted" | sort: "date" | reverse %}
+{% for paper in highlights %}
+<div class="paper">
+  <a href="{{ paper.link }}">{{ paper.title }}</a>
+  <div><em>{{ paper.publisher }}</em> ({{ paper.date | date: "%Y" }}) · {{ paper.description }}</div>
+</div>
+{% endfor %}
 
 {% include section.html %}
 
 ## All publications
 
-Generated automatically from [ORCID](https://orcid.org/0000-0001-8127-609X).
-
-{% include search-box.html %}
+<div class="publication-tools">
+  {% include search-box.html placeholder="Search by title, author, journal, or DOI" %}
+  <select id="publication-year" aria-label="Filter by publication year" onchange="onYearChange()">
+    <option value="">All years</option>
+    {% assign years = site.data.citations | group_by_exp: "c", "c.date | date: '%Y' | default: ''" | sort: "name" | reverse %}
+    {% for year in years %}
+      {% assign label = year.name | default: "Undated" %}
+      <option value="{{ label }}">{{ label }} ({{ year.size }})</option>
+    {% endfor %}
+  </select>
+  <a href="https://orcid.org/{{ site.links.orcid }}">ORCID ↗</a>
+</div>
 
 {% include search-info.html %}
 

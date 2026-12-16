@@ -9,8 +9,8 @@
 {% endif %}
 
 <div class="citation-container">
-  <div class="citation">
-    {% if include.style == "rich" %}
+  <div class="citation" data-search="{{ citation.description | xml_escape }}">
+    {% if include.style == "rich" and citation.image %}
       <a
         {% if citation.link %}
           href="{{ citation.link | relative_url | uri_escape }}"
@@ -40,59 +40,26 @@
         {{ citation.title | default: "[no title info]" }}
       </a>
 
-      <div
-        class="citation-authors"
-        {% if citation.authors.size > 10 %}
-          data-tooltip="{{ citation.authors | join: ", " | xml_escape }}"
-        {% endif %}
-        tabindex="0"
-      >
-        {{
-          citation.authors
-          | join: ","
-          | split: ","
-          | array_carve: 5
-          | join: ", "
-          | markdownify
-          | remove: "<p>" | remove: "</p>"
-          | default: "[no author info]"
-        }}
-      </div>
+      {% if citation.authors.size > 10 %}
+        <details class="citation-authors">
+          <summary>{{ citation.authors | slice: 0, 3 | join: ", " | xml_escape }} et al. ({{ citation.authors.size }} authors)</summary>
+          {{ citation.authors | join: ", " | xml_escape }}
+        </details>
+      {% elsif citation.authors.size > 0 %}
+        <div class="citation-authors">{{ citation.authors | join: ", " | xml_escape }}</div>
+      {% endif %}
 
       <div class="citation-details">
-        <span class="citation-publisher">
-          {{- citation.publisher | default: "[no publisher info]" -}}
-        </span>
-        &nbsp;·&nbsp;
-        <span class="citation-date">
-          {%- comment -%}
-            Faeder Lab: cite.py fills a missing month/day with Jan 1, so show only the year for Jan 1 dates
-          {%- endcomment -%}
-          {%- assign md = citation.date | date: "%m-%d" -%}
-          {%- if md == "01-01" -%}
-            {{- citation.date | date: "%Y" -}}
-          {%- else -%}
-            {{- citation.date | default: "[no date info]" | date: "%d %b %Y" -}}
-          {%- endif -%}
-        </span>
-        &nbsp;·&nbsp;
-        <span class="citation-id">
-          {{- citation.id | default: "[no id info]" -}}
-        </span>
+        {% if citation.publisher %}<em class="citation-publisher">{{ citation.publisher }}</em>{% endif %}
+        {% if citation.date and citation.date != "" %}
+          {% comment %}A year-only date is stored as January 1 for sorting.{% endcomment %}
+          {% assign md = citation.date | date: "%m-%d" %}
+          <span class="citation-date">{% if md == "01-01" %}{{ citation.date | date: "%Y" }}{% else %}{{ citation.date | date: "%-d %b %Y" }}{% endif %}</span>
+        {% endif %}
+        {% if citation.id %}<span class="citation-id">{{ citation.id | xml_escape }}</span>{% endif %}
       </div>
 
       {% if include.style == "rich" %}
-        {% if citation.description %}
-          <div class="citation-description">
-            {{
-              citation.description
-              | markdownify
-              | remove: "<p>"
-              | remove: "</p>"
-            }}
-          </div>
-        {% endif %}
-
         {% if citation.buttons.size > 0 %}
           <div class="citation-buttons">
             {% for button in citation.buttons %}

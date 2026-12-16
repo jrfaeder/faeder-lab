@@ -14,3 +14,6 @@ a:hover {
 a:not([href]) {
   color: var(--text);
 }
+
+a { text-underline-offset: .16em; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }

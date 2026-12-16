@@ -51,18 +51,17 @@
     // tag elements within element
     const tagElements = [...element.querySelectorAll(".tag")];
 
-    // check if text content exists in element
+    // A year query refers to the publication year, even when the DOI
+    // or title contains a different year. Include collapsed author lists.
+    const year = element.closest(".year-group")?.dataset.year;
+    const text = [element.textContent, getAttr(element, "tooltip"), getAttr(element, "search")]
+      .join(" ").toLowerCase().replaceAll(/\s+/g, " ");
     const hasText = (string) =>
-      (
-        element.innerText +
-        getAttr(element, "tooltip") +
-        getAttr(element, "search")
-      )
-        .toLowerCase()
-        .includes(string);
+      year && /^\d{4}$/.test(string) ? year === string : text.includes(string);
+
     // check if text matches a tag in element
     const hasTag = (string) =>
-      tagElements.some((tag) => normalizeTag(tag.innerText) === string);
+      tagElements.some((tag) => normalizeTag(tag.textContent) === string);
 
     // match logic
     return (
@@ -72,24 +71,26 @@
     );
   };
 
-  // loop through elements, hide/show based on query, and return results info
-  const filterElements = (parts) => {
-    let elements = document.querySelectorAll(elementSelector);
-
-    // results info
-    let x = 0;
-    let n = elements.length;
-    let tags = parts.tags;
-
-    // filter elements
-    for (const element of elements) {
-      if (elementMatches(element, parts)) {
-        element.style.display = "";
-        x++;
-      } else element.style.display = "none";
+  const filterElements = (parts, year) => {
+    const elements = document.querySelectorAll(elementSelector);
+    let shown = 0;
+    for (const item of elements) {
+      const inYear = !year || item.closest(".year-group")?.dataset.year === year;
+      const matches = inYear && elementMatches(item, parts);
+      item.style.display = matches ? "" : "none";
+      if (matches) shown++;
     }
-
-    return [x, n, tags];
+    for (const list of document.querySelectorAll(".project-list")) {
+      list.closest("section").hidden = ![...list.querySelectorAll(".card")].some(
+        (item) => item.style.display !== "none"
+      );
+    }
+    for (const group of document.querySelectorAll(".year-group")) {
+      group.hidden = ![...group.querySelectorAll(elementSelector)].some(
+        (item) => item.style.display !== "none"
+      );
+    }
+    return [shown, elements.length];
   };
 
   // highlight search terms
@@ -117,35 +118,20 @@
     for (const box of boxes) {
       const input = box.querySelector("input");
       const button = box.querySelector("button");
-      const icon = box.querySelector("button i");
       input.value = query;
-      icon.className = input.value.length
-        ? "icon fa-solid fa-xmark"
-        : "icon fa-solid fa-magnifying-glass";
-      button.disabled = input.value.length ? false : true;
+      button.disabled = !input.value.length;
     }
   };
 
-  // update info box based on query and results
-  const updateInfoBox = (query, x, n) => {
-    const boxes = document.querySelectorAll(infoBoxSelector);
-
-    if (query.trim()) {
-      // show all info boxes
-      boxes.forEach((info) => (info.style.display = ""));
-
-      // info template
-      let info = "";
-      info += `Showing ${x.toLocaleString()} of ${n.toLocaleString()} results<br>`;
-      info += "<a href='./'>Clear search</a>";
-
-      // set info HTML string
-      boxes.forEach((el) => (el.innerHTML = info));
-    }
-    // if nothing searched
-    else {
-      // hide all info boxes
-      boxes.forEach((info) => (info.style.display = "none"));
+  const updateInfoBox = (active, shown, total) => {
+    for (const info of document.querySelectorAll(infoBoxSelector)) {
+      info.textContent = "";
+      if (!active) continue;
+      info.textContent = `Showing ${shown} of ${total} results`;
+      const clear = document.createElement("button");
+      clear.textContent = "Clear filters";
+      clear.onclick = window.onSearchClear;
+      info.append(clear);
     }
   };
 
@@ -154,62 +140,59 @@
     const { tags } = splitQuery(query);
     document.querySelectorAll(tagSelector).forEach((tag) => {
       // set active if tag is in query
-      if (tags.includes(normalizeTag(tag.innerText)))
+      if (tags.includes(normalizeTag(tag.textContent)))
         tag.setAttribute("data-active", "");
       else tag.removeAttribute("data-active");
     });
   };
 
-  // run search with query
-  const runSearch = (query = "") => {
+  const runSearch = (query = "", year = "") => {
     const parts = splitQuery(query);
-    const [x, n] = filterElements(parts);
+    const [shown, total] = filterElements(parts, year);
     updateSearchBox(query);
-    updateInfoBox(query, x, n);
+    updateInfoBox(query.trim() || year, shown, total);
     updateTags(query);
     highlightMatches(parts);
   };
 
-  // update url based on query
-  const updateUrl = (query = "") => {
+  // Preserve filters in links and keep publication searches at the archive.
+  const applyFilters = (query, year) => {
+    runSearch(query, year);
     const url = new URL(window.location);
-    let params = new URLSearchParams(url.search);
-    params.set("search", query);
-    url.search = params.toString();
-    window.history.replaceState(null, null, url);
+    for (const [name, value] of Object.entries({ search: query, year })) {
+      if (value) url.searchParams.set(name, value);
+      else url.searchParams.delete(name);
+    }
+    if (document.getElementById("publication-year")) url.hash = "all-publications";
+    if (url.protocol !== "file:") window.history.replaceState(null, "", url);
   };
 
-  // search based on url param
   const searchFromUrl = () => {
-    const query =
-      new URLSearchParams(window.location.search).get("search") || "";
-    runSearch(query);
+    const params = new URLSearchParams(window.location.search);
+    const select = document.getElementById("publication-year");
+    if (select) {
+      select.value = params.get("year") || "";
+      if (select.selectedIndex < 0) select.value = "";
+    }
+    runSearch(params.get("search") || "", select?.value || "");
+    if (select && !location.hash && (params.has("search") || select.value)) {
+      document.getElementById("all-publications")?.scrollIntoView();
+    }
   };
 
-  // return func that runs after delay
-  const debounce = (callback, delay = 250) => {
-    let timeout;
-    return (...args) => {
-      window.clearTimeout(timeout);
-      timeout = window.setTimeout(() => callback(...args), delay);
-    };
+  const filterFromInputs = () => {
+    applyFilters(document.querySelector(".search-input")?.value || "",
+      document.getElementById("publication-year")?.value || "");
   };
-
-  // when user types into search box
-  const debouncedRunSearch = debounce(runSearch, 1000);
-  window.onSearchInput = (target) => {
-    debouncedRunSearch(target.value);
-    updateUrl(target.value);
-  };
-
-  // when user clears search box with button
+  window.onSearchInput = filterFromInputs;
+  window.onYearChange = filterFromInputs;
   window.onSearchClear = () => {
-    runSearch();
-    updateUrl();
+    const select = document.getElementById("publication-year");
+    if (select) select.value = "";
+    applyFilters("", "");
+    document.querySelector(".search-input")?.focus();
   };
 
-  // after page loads
-  window.addEventListener("load", searchFromUrl);
-  // after tags load
+  window.addEventListener("DOMContentLoaded", searchFromUrl);
   window.addEventListener("tagsfetched", searchFromUrl);
 }

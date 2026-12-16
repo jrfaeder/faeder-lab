@@ -3,6 +3,7 @@ name: James R. Faeder
 image: images/team/james-faeder.jpg
 role: principal-investigator
 aliases:
+  - James R. Faeder
   - J. R. Faeder
   - J.R. Faeder
   - James R Faeder

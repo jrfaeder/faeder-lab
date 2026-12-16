@@ -18,17 +18,13 @@
     data-style="{{ include.style }}"
     aria-label="{{ member.name | default: "member link" | regex_strip }}"
   >
-    {% if type %}
-      {% include icon.html icon=type.icon %}
+    {% if member.image %}
+      <img src="{{ member.image | relative_url | uri_escape }}"
+           class="portrait-image" alt="" loading="lazy" {% include fallback.html %}>
+    {% else %}
+      {% assign names = member.name | split: " " %}
+      <span class="portrait-image initials" aria-hidden="true">{{ names.first | slice: 0 }}{{ names.last | slice: 0 }}</span>
     {% endif %}
-
-    <img
-      src="{{ member.image | relative_url | uri_escape }}"
-      class="portrait-image"
-      alt="member portrait"
-      loading="lazy"
-      {% include fallback.html %}
-    >
 
     {% if member.name %}
       <span class="portrait-name">

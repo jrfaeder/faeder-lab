@@ -16,11 +16,17 @@ Jekyll site, deployed to GitHub Pages by GitHub Actions.
 | Highlighted papers, or descriptions/tags on papers | `_data/sources.yaml` (use the DOI exactly as ORCID stores it, including case) |
 | Research text | `research/index.md` |
 | Colors | `_styles/-theme.scss` |
+| Home page | `index.md` and `_styles/home.scss`. The PI, three latest posts, highlighted papers and featured tools come from the existing member, news and data files. |
+| Publication years and duplicate Scopus records | See the ORCID notes below. |
 
 **Publications are automatic.** They come from James Faeder's ORCID record (`_data/orcid.yaml`).
 GitHub Actions regenerates `_data/citations.yaml` weekly and on every push, so never edit that file by hand.
 `_cite/cite.py` has a small lab customization that removes Web of Science placeholders and preprint/published duplicates.
 To hide a paper, add `- id: <doi>` with `remove: true` to `_data/sources.yaml`.
+
+The Research page lists the publications by year. Direct links such as [2022](https://jrfaeder.github.io/faeder-lab/research/#2022) jump to a year. The year filter can also be combined with text search.
+
+For works without a citable ID, `_cite/plugins/orcid.py` reads the ORCID publication date. It leaves undated works in an **Undated** group. When the publication date contains only a year, January 1 is a sorting value and only the year is displayed. For Scopus-only records, the optional `scopus` mapping in `_data/orcid.yaml` uses the Scopus EID to supply missing metadata or match a duplicate to an existing DOI. This avoids fuzzy matching of chemical formulas.
 
 Member roles: `principal-investigator`, `postdoc`, `phd`, `masters`, `undergrad` (defined in `_data/types.yaml`).
 
@@ -37,4 +43,5 @@ Regenerating citations locally needs Python with `pip install -r _cite/requireme
 
 ```bash
 python _cite/cite.py
+python -m unittest discover -s _cite  # offline regression tests, Python 3.11+
 ```

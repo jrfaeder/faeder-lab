@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 222" fill="none">
+  <title>Interaction network</title>
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".85" fill="#a3d2ff" opacity=".33"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".26" stop-color="white"/>
+    </linearGradient>
+    <mask id="mask"><path fill="url(#fade)" d="M0 0h624v222H0z"/></mask>
+    <g id="hub">
+      <circle r="15" stroke="#ffb81c" opacity=".55"/>
+      <circle r="10" fill="#ffb81c" stroke="#ffd575" stroke-width="1.5"/>
+    </g>
+    <g id="protein">
+      <circle r="7" fill="#70d4fc" stroke="#b6eaff" stroke-width="1.3"/>
+    </g>
+    <g id="site"><circle r="4" fill="#d7f4ff"/></g>
+    <g id="small"><circle r="3" fill="#6bacf0"/></g>
+  </defs>
+  <g mask="url(#mask)">
+    <path fill="url(#dots)" d="M0 0h624v222H0z"/>
+    <g stroke="#70bcff" opacity=".45">
+      <path d="M-5 44L93 67 134-7M51-8L93 67 68 141 169 159 104 235M53 234L68 141 12 122M93 67L191 35 283-22M68 141L155 101 191 35 238 59 267 16 327 75 390 28 456 61 510-20M169 159L234 231 281 175 364 210 400 152 461 228M267 16L357-17 390 28 403-14M364 210L430 193 475 152 524 176 588 129 651 157M390 28L407 92 475 152 508 102 588 129 639 89M456 61L557 42 602-7M524 176L598 221 651 157M584 236L588 129 557 42 647 17"/>
+      <path d="M139-6C235 135 345 210 507 233M243 239C315 109 422 4 637 17M291-13C387 109 514 136 651 111" opacity=".6"/>
+      <circle cx="407" cy="92" r="48" stroke-dasharray="2 5"/>
+      <circle cx="407" cy="92" r="115" stroke-dasharray="1 6"/>
+    </g>
+    <g stroke="#9fdcff" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M32 171L155 101 238 59 327 75 407 92 456 61 508 102 566 83 641 47M113 217L169 159 155 101 85 31M169 159L220 126 238 59 227-15M220 126L281 175 306 125 327 75 324-8M281 175L302 237M327 75L355 152 400 152 407 92 475 152 524 176 556 236M400 152L430 193 412 236M456 61L467-10M508 102L524 176 588 129 651 196M566 83L557 42 498 9M566 83L588 129"/>
+      <path d="M238 59L306 125 355 152 407 92 508 102" stroke="#ffcf64" stroke-width="2"/>
+    </g>
+    <use href="#small" x="93" y="67"/><use href="#small" x="68" y="141"/>
+    <use href="#small" x="191" y="35"/><use href="#small" x="267" y="16"/>
+    <use href="#small" x="390" y="28"/><use href="#small" x="364" y="210"/>
+    <use href="#small" x="557" y="42"/><use href="#small" x="598" y="221"/>
+    <use href="#site" x="155" y="101"/><use href="#site" x="220" y="126"/>
+    <use href="#site" x="85" y="31"/><use href="#site" x="306" y="125"/>
+    <use href="#site" x="400" y="152"/><use href="#site" x="430" y="193"/>
+    <use href="#site" x="475" y="152"/><use href="#site" x="498" y="9"/>
+    <use href="#site" x="566" y="83"/><use href="#site" x="588" y="129"/>
+    <use href="#protein" x="169" y="159"/><use href="#protein" x="327" y="75"/>
+    <use href="#protein" x="281" y="175"/><use href="#protein" x="456" y="61"/>
+    <use href="#protein" x="355" y="152"/><use href="#protein" x="524" y="176"/>
+    <use href="#hub" x="238" y="59"/><use href="#hub" x="407" y="92"/>
+    <use href="#hub" x="508" y="102"/>
+  </g>
+</svg>

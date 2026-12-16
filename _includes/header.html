@@ -1,58 +1,16 @@
-{% assign image = page.header | default: site.header %}
-{% assign dark = page.header-dark | is_nil: site.header-dark | is_nil: true %}
-
-{% assign svg = "images/logo.svg" | file_exists %}
-{% assign png = "images/logo.png" | file_exists %}
-{% assign jpg = "images/logo.jpg" | file_exists %}
-{% assign logo = svg | default: png | default: jpg | default: nil %}
-
-<header
-  class="background"
-  style="--image: url('{{ image | relative_url | uri_escape }}')"
-  {% if dark == true or dark == false %}
-    data-dark="{{ dark }}"
-  {% endif %}
-  {% if page.url == "/" %}
-    data-big
-  {% endif %}
->
-  <a href="{{ "/" | relative_url }}" class="home">
-    {% if logo %}
-      <span class="logo">
-        {% if svg %}
-          {{ svg | file_read }}
-        {% else %}
-          <img src="{{ logo | relative_url | uri_escape }}" alt="logo">
-        {% endif %}
-      </span>
-    {% endif %}
-    {% if site.logo-text != false %}
-      <span class="title-text" data-tooltip="Home">
-        {% if site.title and site.show-title != false %}
-          <span class="title">{{ site.title }}</span>
-        {% endif %}
-        {% if site.subtitle and site.show-subtitle != false %}
-          <span class="subtitle">{{ site.subtitle }}</span>
-        {% endif %}
-      </span>
-    {% endif %}
-  </a>
-
-  <input class="nav-toggle" type="checkbox" aria-label="show/hide nav">
-
-  <nav>
-    {% assign pages = site.pages
-      | where_exp: "page", "page.nav"
-      | sort: "nav.order"
-    %}
-    {% for page in pages %}
-      {% if page.nav %}
-        <a
-          href="{{ page.dir | relative_url | uri_escape }}"
-          data-tooltip="{{ page.nav.tooltip | xml_escape }}"
-        >
-          {{ page.title }}
-        </a>
+<header class="masthead">
+  <a class="lab-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <div class="affiliations">
+    <a href="https://www.csb.pitt.edu/">Computational and Systems Biology</a>
+    <a href="https://www.medschool.pitt.edu/">School of Medicine</a>
+    <a href="https://www.pitt.edu/">University of Pittsburgh</a>
+  </div>
+  <nav aria-label="Main">
+    {% assign pages = site.pages | where_exp: "p", "p.nav" | sort: "nav.order" %}
+    {% for item in pages %}
+      <a href="{{ item.dir | relative_url }}" {% if item.url == page.url %}aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% if item.dir == "/research/" %}
+        <a href="{{ item.dir | relative_url }}#all-publications">Publications</a>
       {% endif %}
     {% endfor %}
   </nav>

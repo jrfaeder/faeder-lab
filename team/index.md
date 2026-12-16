@@ -5,29 +5,33 @@ nav:
   tooltip: Lab members and alumni
 ---
 
-# {% include icon.html icon="fa-solid fa-users" %}Team
+# Team
+
+<div class="quick-links">
+  <a href="#join-the-lab">Join the lab</a>
+  <a href="#alumni">Alumni</a>
+</div>
+
+{% assign roles = "principal-investigator,postdoc,phd,masters,undergrad" | split: "," %}
+{% assign titles = "Principal investigator,Postdoctoral fellows,Graduate students,Master's students,Undergraduates" | split: "," %}
+<div class="directory">
+{% for role in roles %}
+  {% assign members = site.members | where: "role", role %}
+  {% if members.size > 0 %}
+    {% assign title = titles[forloop.index0] %}
+    <div class="member-group member-{{ role }}">
+      <h2 id="{{ title | slugify }}">{{ title }}</h2>
+      <div class="member-list">
+        {% for person in members %}
+          {% include portrait.html lookup=person.slug %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+{% endfor %}
+</div>
 
 {% include section.html %}
-
-{% include list.html data="members" component="portrait" filter="role == 'principal-investigator'" %}
-
-## Postdoctoral fellows
-
-{% include list.html data="members" component="portrait" filter="role == 'postdoc'" %}
-
-## Graduate students
-
-{% include list.html data="members" component="portrait" filter="role == 'phd'" %}
-
-## Master's students
-
-{% include list.html data="members" component="portrait" filter="role == 'masters'" %}
-
-## Undergraduates
-
-{% include list.html data="members" component="portrait" filter="role == 'undergrad'" %}
-
-{% include section.html dark=true %}
 
 ## Join the lab
 

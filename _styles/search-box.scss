@@ -21,6 +21,8 @@
   padding: 0;
   aspect-ratio: 1 / 1;
   background: none;
-  color: var(--black);
+  color: var(--primary);
   border: none;
 }
+.search-box button:disabled { color: var(--gray); cursor: default; }
+.search-box button:disabled .clear, .search-box button:enabled .magnifier { display: none; }

@@ -6,7 +6,7 @@
 %}
 
 {% assign years = data
-  | group_by_exp: "d", "d.date | date: '%Y'"
+  | group_by_exp: "d", "d.date | date: '%Y' | default: ''"
   | sort: "name"
   | reverse
 %}
@@ -14,9 +14,13 @@
 {% for year in years %}
   {% assign data = year.items %}
 
-  {% if years.size > 1 %}
-    {{--}}<h3 id="{{ year.name }}">{{ year.name }}</h3>
-    {% assign data = data | sort: "date" | reverse %}
+  {% if years.size > 1 or include.data == "citations" %}
+    {% assign year_label = year.name | default: "Undated" %}
+<div class="year-group" data-year="{{ year_label }}">
+<h3 id="{{ year_label }}">{{ year_label }}</h3>
+    {% if year.name != "" %}
+      {% assign data = data | sort: "date" | reverse %}
+    {% endif %}
   {% endif %}
 
   {% for d in data %}
@@ -56,4 +60,7 @@
       width=d.width
     %}
   {% endfor %}
+  {% if years.size > 1 or include.data == "citations" %}
+</div>
+  {% endif %}
 {% endfor %}

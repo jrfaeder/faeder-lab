@@ -2,30 +2,23 @@
 ---
 
 .dark-toggle {
-  position: relative;
-  width: 40px;
-  height: 25px;
+  width: 32px;
+  height: 18px;
   margin: 0;
-  border-radius: 999px;
-  background: var(--primary);
+  border: 1px solid var(--gray);
+  border-radius: 1em;
   appearance: none;
-  transition: background var(--transition);
+  padding: 2px;
 }
-
-.dark-toggle:after {
-  content: "\f185";
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  color: var(--text);
-  font-size: 15px;
-  font-family: "Font Awesome 6 Free";
-  font-weight: 900;
-  transform: translate(-50%, -50%);
-  transition: left var(--transition);
+.dark-toggle::before {
+  display: block;
+  content: "";
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--primary);
 }
-
-.dark-toggle:checked:after {
-  content: "\f186";
-  left: calc(100% - 12px);
+.dark-toggle:checked::before {
+  transform: translateX(14px);
+  background: var(--gold);
 }
