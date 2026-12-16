@@ -2291,3 +2291,24 @@
   orcid: 0000-0001-8127-609X
   plugin: sources.py
   file: sources.yaml
+- title: A signaling-informed sequence-to-function model predicts STAT-specific regulatory
+    logic
+  authors:
+  - Anamarie R. Martinez-Turak
+  - Yaxuan Yang
+  - "Ali Tu\u011Frul Balc\u0131"
+  - Caroline I. Larkin
+  - James R. Faeder
+  - Maria Chikina
+  - Rachel A. Gottschalk
+  publisher: bioRxiv
+  type: preprint
+  date: '2026-12-15'
+  link: https://www.biorxiv.org/content/10.64898/2026.12.13.773671v1
+  description: A sequence-to-function model that predicts cytokine-induced gene expression
+    in macrophages from DNA sequence together with measured signaling dynamics, and
+    generalizes to cytokine conditions it was not trained on.
+  tags:
+  - cytokine signaling
+  plugin: sources.py
+  file: sources.yaml
