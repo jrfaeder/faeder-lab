@@ -51,12 +51,22 @@ We welcome inquiries from prospective postdocs, graduate students, and undergrad
 
 ## Alumni
 
+{% assign alumni_groups = "postdoc|Postdoctoral researchers,phd|PhD students,masters|Master's students,undergrad|Undergraduate students,highschool|High school students,staff|Research staff" | split: "," %}
+{% for group in alumni_groups %}
+{% assign parts = group | split: "|" %}
+{% assign people = site.data.alumni | where: "category", parts[0] %}
+{% if people.size > 0 %}
+
+### {{ parts[1] }}
+
 <div class="alumni-list">
-{% for a in site.data.alumni %}
+{% for a in people %}
 <div class="alumni-item">
-  <strong>{{ a.name }}</strong>{% if a.orcid %} <a href="https://orcid.org/{{ a.orcid }}" aria-label="ORCID">{% include icon.html icon="fa-brands fa-orcid" %}</a>{% endif %}<br>
-  <span class="alumni-role">{{ a.role }}</span>
+  <strong>{{ a.name }}</strong>{% if a.orcid %} <a href="https://orcid.org/{{ a.orcid }}" aria-label="ORCID">{% include icon.html icon="fa-brands fa-orcid" %}</a>{% endif %}
+  {% if a.dates or a.role %}<br><span class="alumni-role">{{ a.dates }}{% if a.dates and a.role %} &middot; {% endif %}{{ a.role }}</span>{% endif %}
   {% if a.now %}<br><span class="alumni-now">Now: {{ a.now }}</span>{% endif %}
 </div>
 {% endfor %}
 </div>
+{% endif %}
+{% endfor %}

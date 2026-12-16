@@ -1,95 +1,371 @@
-# Lab alumni, shown on the Team page. Keep alphabetical by last name.
-# Fields: name, role (position held in lab), now (current position, optional), orcid (optional)
+# Lab alumni, shown on the Team page, grouped by category.
+#
+# Fields:
+#   name      full name, no degree suffix (the category heading says the degree)
+#   category  postdoc | phd | masters | undergrad | highschool | staff
+#   dates     years in the lab; "PhD <year>" where only the completion year is known
+#   role      program, institution and co-advisor, if any (optional)
+#   now       current position, if known (optional)
+#   orcid     ORCID iD, bare (optional)
+#
+# Keep each category together and alphabetical by last name: the Team page
+# renders them in file order within a category.
+#
+# Source of truth for names, dates and programs is the trainee-supervision
+# section of the CV at DCSB/Biosketch (newest CV_SOM_Faeder_*.docx).
 
-- name: Kunal Aggarwal
-  role: PhD Student
-  now: Senior Researcher at University of Pittsburgh
-- name: Arshi Arora, M.S.
-  role: Master's Student
-  now: Principal Scientist at Incyte
-- name: Naina Balepur
-  role: Undergraduate Student
-  now: Ph.D. Candidate in Computer Science at University of Illinois Urbana-Champaign
-  orcid: 0009-0005-1155-3705
-- name: Dipak Barua, Ph.D.
-  role: Postdoctoral Researcher
+# --- Postdoctoral researchers ---------------------------------------------
+
+- name: Dipak Barua
+  category: postdoc
+  dates: 2013–2014
   now: Scientist at Sanofi
   orcid: 0000-0001-8394-1233
-- name: Davis Buenger
-  role: Undergraduate Researcher (BBSI), 2009
-- name: Neha Cheemalavagu
-  role: PhD Student (co-advised with Dr. Rachel Gottschalk)
-  now: Bioinformatician at AstraZeneca
-- name: Robert Clark, Ph.D.
-  role: Researcher (PhD)
-- name: Emma Franken
-  role: Master's Student (CMU), 2026
-- name: McKenzie Grundy, B.A.
-  role: Undergraduate Student
-  now: Researcher in Yanowitz Lab at University of Pittsburgh
-- name: Sanjana Gupta
-  role: PhD Student (co-advised with Dr. Robin Lee)
-  now: Computational Biologist at 10x Genomics
-  orcid: 0000-0002-3440-0075
-- name: Leonard Harris, Ph.D.
-  role: Postdoctoral Associate
+
+- name: Leonard Harris
+  category: postdoc
+  dates: 2008–2014
   now: Assistant Professor at University of Arkansas (Biomedical Engineering)
-- name: Justin Hogg, Ph.D.
-  role: PhD Student
-  now: Senior Software Engineer at Apple
-- name: Cihan Kaya
-  role: PhD Student (co-advised with Dr. Ivet Bahar)
-  now: Director, Informatics & Scientific Computing at Sonic Healthcare USA
-  orcid: 0000-0003-2524-8072
-- name: Ilya Korsunsky, Ph.D.
-  role: Undergraduate Researcher (CMACS), 2010
-  now: Assistant Professor at Harvard Medical School and PI at Brigham and Women's Hospital
-  orcid: 0000-0003-4848-3948
-- name: Caroline Larkin
-  role: PhD Student
-  now: Postdoctoral Research Associate at University of Pittsburgh
-- name: Jintao Liu, Ph.D.
-  role: Postdoctoral Researcher
-  now: Associate Professor at Tsinghua University
-  orcid: 0000-0002-6710-2605
-- name: Kaiser Loell, M.S.
-  role: Master's Student
-  now: Postdoctoral Research Fellow at Cold Spring Harbor Laboratory
-- name: Natasa Miskov-Zivanov, Ph.D.
-  role: PhD Student and Postdoctoral Researcher
+
+- name: Natasa Miskov-Zivanov
+  category: postdoc
+  dates: 2009–2014
   now: Associate Professor at University of Pittsburgh
   orcid: 0000-0001-9487-9359
-- name: Mate Nagy, Ph.D.
-  role: Undergraduate Researcher (CMACS), 2010
-  now: Director of Clinical Artificial Intelligence at Fulgent Genetics
-- name: Niketh Nair, B.S.
-  role: Undergraduate Student
-  now: Postdoctoral Research Associate at Oak Ridge National Laboratory
-  orcid: 0000-0002-8871-6286
-- name: Ali Sinan Saglam, PhD
-  role: Postdoctoral Associate
+
+- name: Ali Sinan Saglam
+  category: postdoc
+  dates: 2018–2023
   now: Computational Chemist at VantAI
-- name: Robert Seay, B.S.
-  role: Undergraduate Student
-- name: John Sekar, Ph.D.
-  role: PhD Student
+
+- name: Laura Strube
+  category: postdoc
+  dates: 2023–2026
+  role: co-advised with Rachel Gottschalk
+  now: Adjunct Assistant Professor, University of Pittsburgh
+
+# --- PhD students ----------------------------------------------------------
+
+- name: Kunal Aggarwal
+  category: phd
+  now: Senior Researcher at University of Pittsburgh
+
+- name: Neha Cheemalavagu
+  category: phd
+  dates: 2019–2024
+  role: CMU–Pitt Computational Biology; co-advised with Rachel Gottschalk
+  now: Bioinformatician at AstraZeneca
+
+- name: Sanjana Gupta
+  category: phd
+  dates: 2014–2020
+  role: CMU–Pitt Computational Biology; co-advised with Robin Lee
+  now: Computational Biologist at 10x Genomics
+  orcid: 0000-0002-3440-0075
+
+- name: Justin Hogg
+  category: phd
+  dates: PhD 2013
+  role: CMU–Pitt Computational Biology
+  now: Senior Software Engineer at Apple
+
+- name: Cihan Kaya
+  category: phd
+  dates: PhD 2018
+  role: CMU–Pitt Computational Biology; co-advised with Ivet Bahar
+  now: Director, Informatics & Scientific Computing at Sonic Healthcare USA
+  orcid: 0000-0003-2524-8072
+
+- name: Caroline Larkin
+  category: phd
+  dates: 2020–2025
+  role: CMU–Pitt Computational Biology
+  now: Postdoctoral Research Associate at University of Pittsburgh
+
+- name: Jintao Liu
+  category: phd
+  dates: PhD 2011
+  role: Physics; co-advised with Carlos Camacho
+  now: Associate Professor at Tsinghua University
+  orcid: 0000-0002-6710-2605
+
+- name: John Sekar
+  category: phd
+  dates: PhD 2015
+  role: CMU–Pitt Computational Biology
   now: Postdoctoral Scholar at Mt. Sinai School of Medicine
   orcid: 0000-0002-1605-8130
-- name: Robert Sheehan, Ph.D.
-  role: PhD Student
+
+- name: Robert Sheehan
+  category: phd
+  dates: PhD 2016
+  role: CMU–Pitt Computational Biology
   now: Senior Modeler at Rosa & Co. LLC
-- name: Laura Strube, Ph.D.
-  role: Postdoctoral Associate (co-advised with Dr. Rachel Gottschalk), 2023–2026
-  now: Adjunct Assistant Professor, University of Pittsburgh
-- name: Jose Juan Tapia Valenzuela, Ph.D.
-  role: PhD Student
+
+- name: Jose Juan Tapia Valenzuela
+  category: phd
+  dates: PhD 2016
+  role: CMU–Pitt Computational Biology
   now: Senior Data Scientist at Bayer Crop Science
-- name: Yang Yang, Ph.D.
-  role: PhD Student
+
+- name: Yang Yang
+  category: phd
   now: Postdoctoral Researcher at Memorial Sloan Kettering Cancer Center
+
+# --- Master's students -----------------------------------------------------
+
+- name: Emma Franken
+  category: masters
+  dates: January–August 2026
+  role: CMU MS in Quantitative Biology and Bioinformatics
+
+- name: Adam Smith
+  category: masters
+  dates: 2010–2012
+  role: Computer Science; co-advised with G. Elisabeta Marai
+  now: GDViz, Pittsburgh
+
+- name: John Wenskovitch
+  category: masters
+  dates: 2012–2014
+  role: Computer Science; co-advised with G. Elisabeta Marai
+
+- name: Wen Xu
+  category: masters
+  dates: 2010–2011
+  role: Computer Science; co-advised with G. Elisabeta Marai
+  now: Microsoft
+
+# --- Undergraduate students ------------------------------------------------
+
+- name: David Anthony
+  category: undergrad
+  dates: Summer 2026
+  role: Pacific Lutheran University
+
+- name: Stephanie Araki
+  category: undergrad
+  dates: Summer 2019
+  role: University of Notre Dame, TECBio
+
+- name: Caleb Armstrong
+  category: undergrad
+  dates: Summer 2020
+  role: Robert Morris University, TECBio
+
+- name: Davis Buenger
+  category: undergrad
+  dates: Summer 2009
+  role: Rice University, BBSI
+
+- name: Kyle Davidson
+  category: undergrad
+  dates: 2016
+  role: University of Pittsburgh, Bioinformatics
+
+- name: Qingyang Ding
+  category: undergrad
+  dates: 2012–2014
+  role: Tsinghua University, Tsinghua Scholars Program
+
+- name: Christopher Dundas
+  category: undergrad
+  dates: Summer 2014
+  role: SUNY Buffalo, Systems Medicine REU
+
+- name: Morgan Essex
+  category: undergrad
+  dates: Summer 2013
+  role: Purdue University, TECBio
+
+- name: Zachary Fritts
+  category: undergrad
+  dates: 2017
+  role: University of Pittsburgh, Chemical Engineering
+
+- name: McKenzie Grundy
+  category: undergrad
+  dates: Summer–Fall 2017
+  role: Chatham University, TECBio
+  now: Researcher in the Yanowitz Lab at University of Pittsburgh
+
+- name: Erica Herrera Huaman
+  category: undergrad
+  dates: Summer 2023
+  role: University of Maryland, TECBio
+
+- name: Aditi Hota
+  category: undergrad
+  dates: Summer 2012
+  role: Harvard University, TECBio
+
+- name: Rachel Jakielski
+  category: undergrad
+  dates: Summer 2020
+  role: University of Pittsburgh, TECBio
+
+- name: Lyle Kingsbury
+  category: undergrad
+  dates: Summer 2014
+  role: Hunter College, TECBio
+
+- name: Ilya Korsunsky
+  category: undergrad
+  dates: Summer 2010
+  role: Hunter College, CMACS
+  now: Assistant Professor at Harvard Medical School and PI at Brigham and Women's Hospital
+  orcid: 0000-0003-4848-3948
+
+- name: J. Kozdon
+  category: undergrad
+  dates: Summers 2002 and 2005
+  role: UC Santa Cruz, at Los Alamos National Laboratory
+
+- name: Stephanie Masotti
+  category: undergrad
+  dates: Summer 2021
+  role: Amherst College, TECBio
+
+- name: Ousmane Mbaye
+  category: undergrad
+  dates: Summer 2012
+  role: University of Massachusetts, Systems Medicine REU
+
+- name: Robert Tyler McLaughlin
+  category: undergrad
+  dates: 2011–2013
+  role: University of Pittsburgh, Biology and Mathematics; co-mentored with Lew Jacobson
+
+- name: Marina Mendes
+  category: undergrad
+  dates: Summer 2013
+  role: Mount Holyoke College, Systems Medicine REU
+
+- name: Rebecca Miller
+  category: undergrad
+  dates: Summer 2024
+  role: University of Pittsburgh, TECBio
+
+- name: Mate Nagy
+  category: undergrad
+  dates: Summer 2010
+  role: CUNY Brooklyn, CMACS
+  now: Director of Clinical Artificial Intelligence at Fulgent Genetics
+
+- name: Niketh Nair
+  category: undergrad
+  dates: Summer 2010–Spring 2012
+  role: University of Pittsburgh, Physics
+  now: Postdoctoral Research Associate at Oak Ridge National Laboratory
+  orcid: 0000-0002-8871-6286
+
+- name: Daniel Packer
+  category: undergrad
+  dates: Summer 2012
+  role: Hunter College, CMACS
+
+- name: Saryu Patel
+  category: undergrad
+  dates: 2019–2020
+  role: University of Pittsburgh
+
+- name: Caleb Reagor
+  category: undergrad
+  dates: 2018
+  role: Lipscomb University, Biochemistry
+
+- name: Messiah Ridgley
+  category: undergrad
+  dates: Summer 2025
+  role: Brandeis University, TECBio
+
+- name: Robert Seay
+  category: undergrad
+  dates: Summer 2011
+  role: Clemson University, TECBio
+
+- name: Lori Stover
+  category: undergrad
+  dates: Summer 2011–Summer 2012
+  role: University of Pittsburgh, Physics
+
 - name: Nilgun Yilmaz
-  role: Undergraduate Researcher (BBSI), 2009
+  category: undergrad
+  dates: Summer 2009
+  role: Bilkent University, BBSI
   now: Data Scientist and PhD Student at Vrije Universiteit Amsterdam
   orcid: 0000-0002-4422-938X
+
 - name: Katie Yonosh
-  role: Undergraduate Student
+  category: undergrad
+  dates: 2024–2026
+  role: University of Pittsburgh
+
+# --- High school students --------------------------------------------------
+
+- name: Prateek Adurty
+  category: highschool
+  dates: 2019–2022
+  role: volunteer researcher
+
+- name: Remi Akindele
+  category: highschool
+  dates: Summer 2016
+  role: DiSCoBio
+
+- name: Stephanie Chen
+  category: highschool
+  dates: Summer 2023
+  role: Hillman Academy
+
+- name: Zenon Cieslak
+  category: highschool
+  dates: Summer 2025
+  role: Hillman Academy
+
+- name: Alayna Fu
+  category: highschool
+  dates: Summer 2024
+  role: Hillman Academy
+
+- name: Christopher Gonzales
+  category: highschool
+  dates: Summer 2015
+  role: DiSCoBio
+
+- name: Liam Hainsworth
+  category: highschool
+  dates: Summer 2017
+  role: DiSCoBio
+
+- name: Adam Kenawell
+  category: highschool
+  dates: Summer 2019
+  role: CompBio Academy
+
+- name: Sara Liang
+  category: highschool
+  dates: Summer 2018
+  role: DiSCoBio
+
+- name: Akivia Rosenzweig
+  category: highschool
+  dates: Summer 2022
+  role: Hillman Academy
+
+- name: Ethan Varghese
+  category: highschool
+  dates: Summer 2026
+
+# --- Research staff --------------------------------------------------------
+
+- name: Arshi Arora
+  category: staff
+  now: Principal Scientist at Incyte
+
+- name: Robert Clark
+  category: staff
+
+- name: Kaiser Loell
+  category: staff
+  now: Postdoctoral Research Fellow at Cold Spring Harbor Laboratory
