@@ -35,6 +35,17 @@
 
 # --- preprints not yet in the ORCID record ---
 
+# Zenodo, 20 Mar 2026. The DOI resolves, so Manubot fills the metadata; only the
+# type, description and tags are set here. Note that _cite/cite.py's duplicate
+# rule treats only bioRxiv-style ids and "rxiv" publishers as preprints, so this
+# entry will NOT drop itself once the PLOS Computational Biology version reaches
+# ORCID — add `remove: true` then, or widen that rule.
+- id: doi:10.5281/zenodo.19133864
+  type: preprint
+  description: A review of how quantitative models describe intracellular replication of positive-sense RNA viruses, and what the field still cannot predict. In review at PLOS Computational Biology.
+  tags:
+    - viral replication
+
 # bioRxiv, 15 Dec 2026. Deliberately no `id`: the DOI 10.64898/2026.12.13.773671
 # is not registered with doi.org yet, so Manubot cannot cite it and an `id` here
 # would fail the citation build (and with it the site deploy). Fields below come
