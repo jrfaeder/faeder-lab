@@ -68,6 +68,23 @@
   tags:
     - cytokine signaling
 
+# bioRxiv, 23 Dec 2026. No `id`, for the same reason as the entry above: the DOI
+# 10.64898/2026.12.15.772956 is not registered with doi.org yet (404 on 24 Dec).
+# Fields below come from the bioRxiv page. Swap in
+# `- id: doi:10.64898/2026.12.15.772956` once the DOI resolves.
+- title: "Efficient exact stochastic simulation of large biochemical networks and rule-based models on CPUs and GPUs"
+  authors:
+    - Robin P. Danko
+    - Achyudhan R. Kutuva
+    - James R. Faeder
+  publisher: bioRxiv
+  type: preprint
+  date: 2026-12-23
+  link: https://www.biorxiv.org/content/10.64898/2026.12.15.772956v1
+  description: ezgillespz, an engine for exact stochastic simulation of large reaction networks and rule-based models on CPUs and on NVIDIA and Apple GPUs, whose throughput stays nearly flat as networks grow.
+  tags:
+    - software
+
 # --- corrections to the ORCID record ---
 
 # misattributed (D. E. Butts, nursing paper); not a Faeder publication
