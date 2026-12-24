@@ -2327,3 +2327,20 @@
   - viral replication
   plugin: sources.py
   file: sources.yaml
+- title: Efficient exact stochastic simulation of large biochemical networks and rule-based
+    models on CPUs and GPUs
+  authors:
+  - Robin P. Danko
+  - Achyudhan R. Kutuva
+  - James R. Faeder
+  publisher: bioRxiv
+  type: preprint
+  date: '2026-12-23'
+  link: https://www.biorxiv.org/content/10.64898/2026.12.15.772956v1
+  description: ezgillespz, an engine for exact stochastic simulation of large reaction
+    networks and rule-based models on CPUs and on NVIDIA and Apple GPUs, whose throughput
+    stays nearly flat as networks grow.
+  tags:
+  - software
+  plugin: sources.py
+  file: sources.yaml
